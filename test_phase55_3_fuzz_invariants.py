@@ -99,5 +99,53 @@ class TestPhase55_3DepGraphFuzzInvariants(unittest.TestCase):
         self.assertEqual(total_ops, 50000)
 
 
+
+class TestPhase55_3MethodMemoryInvariants(unittest.TestCase):
+    def test_02_1000_random_scenes_inapplicable_method_never_selected_or_executed(self) -> None:
+        """Claude REPLY.md suggestion: Across 1,000 random scene-attribute combinations,
+        whenever ANY `inapplicable_attr_triggers` hits, `evaluate_applicability` MUST return False,
+        `select_transfer_method` MUST NOT select it, and `solve_scene_with_transfer` MUST NOT execute it in transfer!"""
+        from dkb_sdk.cross_scene_induction_v55 import (
+            CrossSceneDepGraphAgentV55,
+            CrossSceneObjectEnvV55,
+            SceneProfileV55,
+            StrictBlackBoxSceneProxyV55,
+            build_canonical_scene_profiles_v55,
+        )
+
+        profiles = build_canonical_scene_profiles_v55()
+        proxies = {sid: StrictBlackBoxSceneProxyV55(CrossSceneObjectEnvV55(p)) for sid, p in profiles.items()}
+        agent = CrossSceneDepGraphAgentV55()
+        agent.explore_and_induce(proxies)
+
+        rng = random.Random(55302)
+        all_attrs = ["contact_large", "contact_small", "contact_medium", "shape_stable",
+                     "upright_required", "tilt_sensitive", "tilt_safe", "low_friction", "high_friction", "rigid_heavy"]
+        base_atoms = frozenset({"at_src(obj)", "gripper_free", "clamp_ready", "surface_clear", "upright(obj)", "lever_ready"})
+        prefer = ("method::flat_push", "method::lever_slide", "method::grip_lift_place")
+
+        for idx in range(1000):
+            k = rng.randint(1, len(all_attrs))
+            attrs = frozenset(rng.sample(all_attrs, k))
+            # Check evaluate_applicability & select_transfer_method invariant on EVERY induced method
+            obs = {"scene_id": f"rand_{idx}", "object_type": "rand", "attributes": attrs, "state": base_atoms, "goal": frozenset({"at_dst(obj)"})}
+            chosen_mid, _ = agent.select_transfer_method(obs, prefer_order=prefer)
+            for mid, m in agent.method_memory.methods.items():
+                if attrs & m.inapplicable_attr_triggers:
+                    ok, reason = agent.method_memory.evaluate_applicability(mid, attrs, base_atoms)
+                    self.assertFalse(ok, f"Inapplicable method {mid} returned True for attrs={attrs}")
+                    self.assertTrue(reason.startswith("INAPPLICABLE_ATTRS:"))
+                    self.assertNotEqual(chosen_mid, mid, f"Inapplicable method {mid} was selected!")
+
+            # Execute solve_scene_with_transfer on a fresh black-box env and verify transfer NEVER runs an inapplicable method!
+            sp = SceneProfileV55(f"rand_{idx}", "rand", attrs, base_atoms, frozenset({"at_dst(obj)"}))
+            px = StrictBlackBoxSceneProxyV55(CrossSceneObjectEnvV55(sp))
+            before_len = len(agent.trajectory)
+            agent.solve_scene_with_transfer(px, prefer_order=prefer)
+            for entry in agent.trajectory[before_len:]:
+                if entry.get("phase") == "transfer":
+                    m = agent.method_memory.methods[f"method::{entry['action']}"]
+                    self.assertFalse(attrs & m.inapplicable_attr_triggers, f"Transfer executed inapplicable action {entry['action']}!")
+
 if __name__ == "__main__":
     unittest.main()

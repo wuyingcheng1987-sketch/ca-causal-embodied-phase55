@@ -1,8 +1,8 @@
 {
-  "phase55_stage": "55.3_rev1",
+  "phase55_stage": "55.3_rev2",
   "baseline_sdk_version": "v41.0.0",
   "v41_122_original_files_byte_identical": true,
-  "overall_stage_55_3_rev1_status": "PASS",
+  "overall_stage_55_3_rev2_status": "PASS",
   "claude_rev4_followups_closed": {
     "P1_counterexample_G_revoked_law_binding_rollback": "CLOSED",
     "P2_observation_H_finalize_tx_unblocks_stack": "CLOSED",
@@ -19,17 +19,17 @@
     "python_version": "3.11.2",
     "optimize_flag": 1
   },
-  "elapsed_s": 9.905,
-  "total_tests_run": 42,
+  "elapsed_s": 10.178,
+  "total_tests_run": 44,
   "test_suites": {
     "test_phase55_3_cross_scene_unit": {
-      "tests_run": 5,
+      "tests_run": 6,
       "failures": 0,
       "errors": 0,
       "ok": true
     },
     "test_phase55_3_fuzz_invariants": {
-      "tests_run": 1,
+      "tests_run": 2,
       "failures": 0,
       "errors": 0,
       "ok": true
@@ -588,5 +588,171 @@
     },
     "post_perturbation_interactions_saved": 9,
     "trajectories_differ": true
+  },
+  "negative_control_global_perturbation": {
+    "depgraph_minimal_repair": {
+      "mode": "depgraph_minimal_repair",
+      "init_explore_interactions": 9,
+      "post_perturbation_interactions": 9,
+      "preserved_verified_methods": [],
+      "all_unsolvable_under_total_fault": true,
+      "post_results": {
+        "book_scene": {
+          "scene_id": "book_scene",
+          "solved": false,
+          "steps_used": 3,
+          "zero_shot_transfer": false,
+          "chosen_method": null,
+          "decisions": [
+            {
+              "method_id": "method::flat_push",
+              "decision": "SKIP_NON_VERIFIED",
+              "detail": "INVALIDATED"
+            },
+            {
+              "method_id": "method::grip_lift_place",
+              "decision": "SKIP_NON_VERIFIED",
+              "detail": "INVALIDATED"
+            },
+            {
+              "method_id": "method::lever_slide",
+              "decision": "SKIP_NON_VERIFIED",
+              "detail": "INVALIDATED"
+            }
+          ]
+        },
+        "cup_scene": {
+          "scene_id": "cup_scene",
+          "solved": false,
+          "steps_used": 3,
+          "zero_shot_transfer": false,
+          "chosen_method": null,
+          "decisions": [
+            {
+              "method_id": "method::flat_push",
+              "decision": "SKIP_NON_VERIFIED",
+              "detail": "INVALIDATED"
+            },
+            {
+              "method_id": "method::grip_lift_place",
+              "decision": "SKIP_NON_VERIFIED",
+              "detail": "INVALIDATED"
+            },
+            {
+              "method_id": "method::lever_slide",
+              "decision": "SKIP_NON_VERIFIED",
+              "detail": "INVALIDATED"
+            }
+          ]
+        },
+        "brick_scene": {
+          "scene_id": "brick_scene",
+          "solved": false,
+          "steps_used": 3,
+          "zero_shot_transfer": false,
+          "chosen_method": null,
+          "decisions": [
+            {
+              "method_id": "method::flat_push",
+              "decision": "SKIP_NON_VERIFIED",
+              "detail": "INVALIDATED"
+            },
+            {
+              "method_id": "method::grip_lift_place",
+              "decision": "SKIP_NON_VERIFIED",
+              "detail": "INVALIDATED"
+            },
+            {
+              "method_id": "method::lever_slide",
+              "decision": "SKIP_NON_VERIFIED",
+              "detail": "INVALIDATED"
+            }
+          ]
+        }
+      }
+    },
+    "v41_style_global_reset": {
+      "mode": "v41_style_global_reset",
+      "init_explore_interactions": 9,
+      "post_perturbation_interactions": 9,
+      "preserved_verified_methods": [],
+      "all_unsolvable_under_total_fault": true,
+      "post_results": {
+        "book_scene": {
+          "scene_id": "book_scene",
+          "solved": false,
+          "steps_used": 3,
+          "zero_shot_transfer": false,
+          "chosen_method": null,
+          "decisions": [
+            {
+              "method_id": "method::flat_push",
+              "decision": "SKIP_NON_VERIFIED",
+              "detail": "INVALIDATED"
+            },
+            {
+              "method_id": "method::grip_lift_place",
+              "decision": "SKIP_NON_VERIFIED",
+              "detail": "INVALIDATED"
+            },
+            {
+              "method_id": "method::lever_slide",
+              "decision": "SKIP_NON_VERIFIED",
+              "detail": "INVALIDATED"
+            }
+          ]
+        },
+        "cup_scene": {
+          "scene_id": "cup_scene",
+          "solved": false,
+          "steps_used": 3,
+          "zero_shot_transfer": false,
+          "chosen_method": null,
+          "decisions": [
+            {
+              "method_id": "method::flat_push",
+              "decision": "SKIP_NON_VERIFIED",
+              "detail": "INVALIDATED"
+            },
+            {
+              "method_id": "method::grip_lift_place",
+              "decision": "SKIP_NON_VERIFIED",
+              "detail": "INVALIDATED"
+            },
+            {
+              "method_id": "method::lever_slide",
+              "decision": "SKIP_NON_VERIFIED",
+              "detail": "INVALIDATED"
+            }
+          ]
+        },
+        "brick_scene": {
+          "scene_id": "brick_scene",
+          "solved": false,
+          "steps_used": 3,
+          "zero_shot_transfer": false,
+          "chosen_method": null,
+          "decisions": [
+            {
+              "method_id": "method::flat_push",
+              "decision": "SKIP_NON_VERIFIED",
+              "detail": "INVALIDATED"
+            },
+            {
+              "method_id": "method::grip_lift_place",
+              "decision": "SKIP_NON_VERIFIED",
+              "detail": "INVALIDATED"
+            },
+            {
+              "method_id": "method::lever_slide",
+              "decision": "SKIP_NON_VERIFIED",
+              "detail": "INVALIDATED"
+            }
+          ]
+        }
+      }
+    },
+    "post_perturbation_interactions_saved": 0,
+    "honest_disclosure": "Under simultaneous global perturbation of all 3 constraints, minimal repair preserves 0 methods and saves 0 interactions vs global reset."
   }
 }

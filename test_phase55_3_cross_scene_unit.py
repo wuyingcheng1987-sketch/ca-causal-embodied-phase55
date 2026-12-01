@@ -12,6 +12,7 @@ from dkb_sdk.cross_scene_induction_v55 import (
     build_canonical_scene_profiles_v55,
     build_unseen_transfer_scenes_v55,
     run_cross_scene_repair_benchmark_v55,
+    run_negative_control_global_perturbation_v55,
 )
 
 
@@ -117,6 +118,14 @@ class TestPhase55_3CrossSceneInduction(unittest.TestCase):
             self.assertTrue(p.exists(), f"Missing v41 file: {rel}")
             self.assertEqual(hashlib.sha256(p.read_bytes()).hexdigest(), meta["sha256"], f"Modified v41 file: {rel}")
 
+
+    def test_06_negative_control_global_perturbation_shows_zero_savings(self) -> None:
+        """Claude REPLY.md suggestion: Negative control where all constraints fail -> minimal repair saves 0 interactions."""
+        nc = run_negative_control_global_perturbation_v55()
+        self.assertEqual(nc["post_perturbation_interactions_saved"], 0)
+        self.assertEqual(nc["depgraph_minimal_repair"]["preserved_verified_methods"], [])
+        self.assertTrue(nc["depgraph_minimal_repair"]["all_unsolvable_under_total_fault"])
+        self.assertTrue(nc["v41_style_global_reset"]["all_unsolvable_under_total_fault"])
 
 if __name__ == "__main__":
     unittest.main()

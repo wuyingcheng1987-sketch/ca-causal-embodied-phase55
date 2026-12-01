@@ -325,7 +325,9 @@ class TestPhase53_2DepGraphUnit(unittest.TestCase):
         # Finalize top-of-stack tx2 -> unblocks tx1!
         self.assertTrue(g.finalize_tx(tx2.tx_id, reason="superseded_by_revalidation"))
         self.assertTrue(tx2.finalized)
-        self.assertFalse(g.rollback_repair(tx2.tx_id))  # finalized tx cannot be rolled back
+        with self.assertRaises(ValueError) as ctx_fin:
+            g.rollback_repair(tx2.tx_id)  # finalized tx MUST explicitly raise ValueError!
+        self.assertIn("CANNOT_ROLLBACK_FINALIZED_TX", str(ctx_fin.exception))
         self.assertFalse(g.finalize_tx(tx2.tx_id, reason="duplicate_finalize"))
         self.assertTrue(any(e.get("event") == "FINALIZE_TX" and e.get("tx_id") == tx2.tx_id for e in g.audit_log))
 

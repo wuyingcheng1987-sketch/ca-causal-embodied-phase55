@@ -420,8 +420,10 @@ class CausalDepGraphV53:
         - Uses strictly monotonic law versions (`version += 1`) on rollback so versions NEVER regress,
           while advancing any directly-preceding active LIFO transaction's expected post-version on that law."""
         tx = self.tx_history.get(tx_id)
-        if tx is None or tx.rolled_back or tx.finalized:
+        if tx is None or tx.rolled_back:
             return False
+        if tx.finalized:
+            raise ValueError(f"CANNOT_ROLLBACK_FINALIZED_TX:{tx_id}")
         if not self._active_tx_stack or self._active_tx_stack[-1] != tx_id:
             raise ValueError(f"NON_LIFO_ROLLBACK_REJECTED:requested={tx_id},latest_active={self._active_tx_stack[-1] if self._active_tx_stack else None}")
 

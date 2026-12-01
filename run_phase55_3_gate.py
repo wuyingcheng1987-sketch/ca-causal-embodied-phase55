@@ -1,4 +1,4 @@
-"""Phase 55.3 (Rev 1) Gate Runner — Cross-Scene Causal Method Induction + DepGraph P1/P2 Closure & Fuzz Invariants."""
+"""Phase 55.3 (Rev 2) Gate Runner — Cross-Scene Causal Method Induction + DepGraph P1/P2 Closure & Fuzz Invariants."""
 
 import hashlib
 import json
@@ -8,7 +8,7 @@ import sys
 import time
 import unittest
 
-from dkb_sdk.cross_scene_induction_v55 import run_cross_scene_repair_benchmark_v55
+from dkb_sdk.cross_scene_induction_v55 import run_cross_scene_repair_benchmark_v55, run_negative_control_global_perturbation_v55
 
 
 def verify_122_v41_files(root: pathlib.Path) -> bool:
@@ -27,7 +27,7 @@ def verify_122_v41_files(root: pathlib.Path) -> bool:
 def main() -> int:
     t0 = time.perf_counter()
     root = pathlib.Path(__file__).resolve().parent
-    print("=== Phase 55.3 (Rev 1) Gate Runner (Cross-Scene Induction + DepGraph P1/P2 & Fuzz) ===")
+    print("=== Phase 55.3 (Rev 2) Gate Runner (Cross-Scene Induction + DepGraph P1/P2 & Fuzz) ===")
 
     verify_122_v41_files(root)
 
@@ -59,13 +59,14 @@ def main() -> int:
             return 1
 
     bm = run_cross_scene_repair_benchmark_v55()
+    nc = run_negative_control_global_perturbation_v55()
     elapsed_s = round(time.perf_counter() - t0, 3)
 
     report = {
-        "phase55_stage": "55.3_rev1",
+        "phase55_stage": "55.3_rev2",
         "baseline_sdk_version": "v41.0.0",
         "v41_122_original_files_byte_identical": True,
-        "overall_stage_55_3_rev1_status": "PASS",
+        "overall_stage_55_3_rev2_status": "PASS",
         "claude_rev4_followups_closed": {
             "P1_counterexample_G_revoked_law_binding_rollback": "CLOSED",
             "P2_observation_H_finalize_tx_unblocks_stack": "CLOSED",
@@ -86,8 +87,9 @@ def main() -> int:
         "total_tests_run": total_tests,
         "test_suites": suite_results,
         "cross_scene_repair_benchmark": bm,
+        "negative_control_global_perturbation": nc,
     }
-    (root / "phase55_3_rev1_gate_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    (root / "phase55_3_rev2_gate_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     dep = bm["depgraph_minimal_repair"]
     rst = bm["v41_style_global_reset"]
@@ -98,7 +100,7 @@ def main() -> int:
         f"| trajectories_differ={bm['trajectories_differ']} "
         f"| unseen_zero_shot_steps={dep['unseen_transfer_interactions']}/3"
     )
-    print(f"PHASE 55.3 REV 1 GATE PASSED in {elapsed_s}s! total_tests={total_tests}")
+    print(f"PHASE 55.3 REV 2 GATE PASSED in {elapsed_s}s! total_tests={total_tests}")
     return 0
 
 

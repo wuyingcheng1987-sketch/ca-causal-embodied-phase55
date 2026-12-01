@@ -590,3 +590,58 @@ def run_cross_scene_repair_benchmark_v55() -> Dict[str, Any]:
         "post_perturbation_interactions_saved": res_rst["post_perturbation_interactions"] - res_dep["post_perturbation_interactions"],
         "trajectories_differ": trajectories_differ,
     }
+
+
+def run_negative_control_global_perturbation_v55() -> Dict[str, Any]:
+    """Honest negative-control benchmark (Claude REPLY.md suggestion):
+    When ALL environment constraints fail simultaneously (surface_sticky + gripper_fault + lever_jammed),
+    EVERY method is invalidated across all 3 scenes. Minimal repair MUST show ZERO interaction savings
+    compared to global reset (`post_perturbation_interactions_saved == 0`), proving benchmark honesty."""
+    profiles = build_canonical_scene_profiles_v55()
+
+    def _run_global_fault(mode: str) -> Dict[str, Any]:
+        envs = {sid: CrossSceneObjectEnvV55(p) for sid, p in profiles.items()}
+        proxies = {sid: StrictBlackBoxSceneProxyV55(e) for sid, e in envs.items()}
+        agent = CrossSceneDepGraphAgentV55()
+        agent.explore_and_induce(proxies)
+        init_interactions = sum(px.interaction_count for px in proxies.values())
+
+        # Inject ALL 3 faults simultaneously -> every method is invalidated!
+        for env in envs.values():
+            env.set_env_fault("surface_sticky", True)
+            env.set_env_fault("gripper_fault", True)
+            env.set_env_fault("lever_jammed", True)
+
+        if mode == "depgraph_minimal_repair":
+            for c_tag in ("env_surface_friction", "env_gripper_clamp", "env_lever_clearance"):
+                agent.dep_graph.apply_minimal_repair("ENV_CONSTRAINT_CHANGE", c_tag, reason="global_simultaneous_fault")
+            preserved = [lid for lid, node in sorted(agent.dep_graph.laws.items()) if node.status == "VERIFIED"]
+        else:
+            agent.concrete_memory.clear_all()
+            for lid in list(agent.dep_graph.laws.keys()):
+                agent.dep_graph.laws[lid].status = "INVALIDATED"
+            preserved = []
+
+        prefer = ("method::flat_push", "method::grip_lift_place", "method::lever_slide")
+        post_results = {}
+        for sid in ("book_scene", "cup_scene", "brick_scene"):
+            post_results[sid] = agent.solve_scene_with_transfer(proxies[sid], prefer_order=prefer)
+
+        total_interactions = sum(px.interaction_count for px in proxies.values())
+        return {
+            "mode": mode,
+            "init_explore_interactions": init_interactions,
+            "post_perturbation_interactions": total_interactions - init_interactions,
+            "preserved_verified_methods": preserved,
+            "all_unsolvable_under_total_fault": all(not r["solved"] for r in post_results.values()),
+            "post_results": post_results,
+        }
+
+    dep = _run_global_fault("depgraph_minimal_repair")
+    rst = _run_global_fault("v41_style_global_reset")
+    return {
+        "depgraph_minimal_repair": dep,
+        "v41_style_global_reset": rst,
+        "post_perturbation_interactions_saved": rst["post_perturbation_interactions"] - dep["post_perturbation_interactions"],
+        "honest_disclosure": "Under simultaneous global perturbation of all 3 constraints, minimal repair preserves 0 methods and saves 0 interactions vs global reset.",
+    }
