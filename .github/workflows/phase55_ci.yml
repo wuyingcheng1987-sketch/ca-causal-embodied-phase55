@@ -23,6 +23,11 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
+      - name: Install requirements_phase52.txt (NumPy)
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install -r requirements_phase52.txt
+
       - name: Verify SHA256SUMS (if present)
         run: |
           if [ -f SHA256SUMS.txt ]; then
@@ -50,7 +55,7 @@ jobs:
 
       - name: Compile-check new/modified Phase 55 modules with -W error
         run: |
-          python3 -W error -m py_compile dkb_sdk/causal_dep_graph_v53.py test_phase53_*.py run_phase55_*_gate.py
+          python3 -W error -m py_compile dkb_sdk/causal_dep_graph_v53.py dkb_sdk/cross_scene_induction_v55.py test_phase53_*.py test_phase55_*.py run_phase55_*_gate.py
 
       - name: Run latest Phase 55 gate (standard)
         run: |

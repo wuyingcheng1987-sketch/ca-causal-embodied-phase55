@@ -280,5 +280,60 @@ class TestPhase53_2DepGraphUnit(unittest.TestCase):
         self.assertEqual((g.laws["L1"].status, g.laws["L1"].version), ("VERIFIED", 5))
         self.assertEqual(g.laws["L_rev"].status, "REVOKED")
 
+    def test_14_p1_counterexampleG_rollback_rejects_binding_to_revoked_law(self) -> None:
+        """Claude Rev 4 P1 Counterexample G: L bound to a1 -> ACTION_SLOT_SWAP removes a1 ->
+        L marked REVOKED -> rollback_repair MUST atomically reject (a1 MUST NOT rebind to REVOKED law L)!"""
+        g = CausalDepGraphV53()
+        g.register_law("L", ["a"], [], ["b"], ["a"], env_constraints=["c1"])
+        g.register_action_binding("a1", "L", {"?v0": "o1"})
+
+        tx = g.apply_minimal_repair("ACTION_SLOT_SWAP", "a1", reason="swap_a1")
+        self.assertNotIn("a1", g.action_bindings)
+        self.assertEqual(g.revalidate_law("L", passed=False, evidence="empirical_fail"), "REVOKED")
+
+        with self.assertRaises(ValueError) as ctx:
+            g.rollback_repair(tx.tx_id)
+        self.assertIn("BINDING_TARGET_LAW_REVOKED_OR_MISSING", str(ctx.exception))
+        self.assertNotIn("a1", g.action_bindings)
+        self.assertEqual(g.laws["L"].status, "REVOKED")
+        self.assertFalse(tx.rolled_back)
+        self.assertTrue(any(e.get("event") == "ROLLBACK_REJECTED_CONFLICT" and e.get("tx_id") == tx.tx_id for e in g.audit_log))
+
+    def test_15_p2_observationH_finalize_tx_unblocks_lifo_stack(self) -> None:
+        """Claude Rev 4 P2 Observation H: tx1, tx2 -> L2 revalidated -> rollback(tx2) conflicts ->
+        finalize_tx(tx2, reason) cleanly pops tx2 with audit log, unblocking rollback(tx1)!"""
+        g = CausalDepGraphV53()
+        g.register_law("L1", ["a"], [], ["b"], ["a"], env_constraints=["c1"])
+        g.register_law("L2", ["x"], [], ["y"], ["x"], env_constraints=["c2"])
+
+        tx1 = g.apply_minimal_repair("ENV_CONSTRAINT_CHANGE", "c1", reason="d1")
+        tx2 = g.apply_minimal_repair("ENV_CONSTRAINT_CHANGE", "c2", reason="d2")
+        self.assertEqual(g.revalidate_law("L2", passed=True, evidence="confirmed_ok"), "VERIFIED")
+
+        # tx2 rollback fails due to conflict; tx1 rollback blocked by LIFO
+        with self.assertRaises(ValueError):
+            g.rollback_repair(tx2.tx_id)
+        with self.assertRaises(ValueError):
+            g.rollback_repair(tx1.tx_id)
+
+        # Empty reason rejected; non-LIFO finalize rejected
+        with self.assertRaises(ValueError):
+            g.finalize_tx(tx2.tx_id, reason="   ")
+        with self.assertRaises(ValueError):
+            g.finalize_tx(tx1.tx_id, reason="out_of_order")
+
+        # Finalize top-of-stack tx2 -> unblocks tx1!
+        self.assertTrue(g.finalize_tx(tx2.tx_id, reason="superseded_by_revalidation"))
+        self.assertTrue(tx2.finalized)
+        with self.assertRaises(ValueError) as ctx_fin:
+            g.rollback_repair(tx2.tx_id)  # finalized tx MUST explicitly raise ValueError!
+        self.assertIn("CANNOT_ROLLBACK_FINALIZED_TX", str(ctx_fin.exception))
+        self.assertFalse(g.finalize_tx(tx2.tx_id, reason="duplicate_finalize"))
+        self.assertTrue(any(e.get("event") == "FINALIZE_TX" and e.get("tx_id") == tx2.tx_id for e in g.audit_log))
+
+        # Now tx1 cleanly rolls back!
+        self.assertTrue(g.rollback_repair(tx1.tx_id))
+        self.assertEqual(g.laws["L1"].status, "VERIFIED")
+
 if __name__ == "__main__":
     unittest.main()
