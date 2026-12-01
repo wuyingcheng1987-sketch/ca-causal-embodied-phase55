@@ -1,0 +1,592 @@
+{
+  "phase55_stage": "55.3_rev1",
+  "baseline_sdk_version": "v41.0.0",
+  "v41_122_original_files_byte_identical": true,
+  "overall_stage_55_3_rev1_status": "PASS",
+  "claude_rev4_followups_closed": {
+    "P1_counterexample_G_revoked_law_binding_rollback": "CLOSED",
+    "P2_observation_H_finalize_tx_unblocks_stack": "CLOSED",
+    "fuzz_2000_sequences_50000_ops_invariants": "INTEGRATED_IN_GATE"
+  },
+  "research_boundaries": {
+    "actuator_authority": false,
+    "external_physics_runtime_status": "NOT_EXECUTED",
+    "sensor_model_type": "SYNTHETIC_SENSOR_MODEL",
+    "budget_classification": "SOFT_REALTIME_PROCESS_ISOLATION",
+    "riemann_hypothesis_claim": "NONE"
+  },
+  "runtime": {
+    "python_version": "3.11.2",
+    "optimize_flag": 1
+  },
+  "elapsed_s": 9.905,
+  "total_tests_run": 42,
+  "test_suites": {
+    "test_phase55_3_cross_scene_unit": {
+      "tests_run": 5,
+      "failures": 0,
+      "errors": 0,
+      "ok": true
+    },
+    "test_phase55_3_fuzz_invariants": {
+      "tests_run": 1,
+      "failures": 0,
+      "errors": 0,
+      "ok": true
+    },
+    "test_phase53_2_depgraph_unit": {
+      "tests_run": 15,
+      "failures": 0,
+      "errors": 0,
+      "ok": true
+    },
+    "test_phase53_2_depgraph_integration": {
+      "tests_run": 3,
+      "failures": 0,
+      "errors": 0,
+      "ok": true
+    },
+    "test_phase53_1_baseline_unit": {
+      "tests_run": 4,
+      "failures": 0,
+      "errors": 0,
+      "ok": true
+    },
+    "test_phase53_1_integration": {
+      "tests_run": 3,
+      "failures": 0,
+      "errors": 0,
+      "ok": true
+    },
+    "test_dkb_sdk_v41": {
+      "tests_run": 6,
+      "failures": 0,
+      "errors": 0,
+      "ok": true
+    },
+    "test_dkb_sdk_v40": {
+      "tests_run": 5,
+      "failures": 0,
+      "errors": 0,
+      "ok": true
+    }
+  },
+  "cross_scene_repair_benchmark": {
+    "depgraph_minimal_repair": {
+      "mode": "depgraph_minimal_repair",
+      "init_explore_interactions": 9,
+      "post_perturbation_interactions": 3,
+      "total_canonical_interactions": 12,
+      "unaffected_laws_preserved": [
+        "method::grip_lift_place",
+        "method::lever_slide"
+      ],
+      "post_results": {
+        "book_scene": {
+          "scene_id": "book_scene",
+          "solved": true,
+          "steps_used": 1,
+          "zero_shot_transfer": true,
+          "chosen_method": "method::grip_lift_place",
+          "decisions": [
+            {
+              "method_id": "method::flat_push",
+              "decision": "SKIP_NON_VERIFIED",
+              "detail": "INVALIDATED"
+            },
+            {
+              "method_id": "method::grip_lift_place",
+              "decision": "APPLICABLE",
+              "detail": "APPLICABLE"
+            }
+          ]
+        },
+        "cup_scene": {
+          "scene_id": "cup_scene",
+          "solved": true,
+          "steps_used": 1,
+          "zero_shot_transfer": true,
+          "chosen_method": "method::grip_lift_place",
+          "decisions": [
+            {
+              "method_id": "method::flat_push",
+              "decision": "SKIP_NON_VERIFIED",
+              "detail": "INVALIDATED"
+            },
+            {
+              "method_id": "method::grip_lift_place",
+              "decision": "APPLICABLE",
+              "detail": "APPLICABLE"
+            }
+          ]
+        },
+        "brick_scene": {
+          "scene_id": "brick_scene",
+          "solved": true,
+          "steps_used": 1,
+          "zero_shot_transfer": true,
+          "chosen_method": "method::grip_lift_place",
+          "decisions": [
+            {
+              "method_id": "method::flat_push",
+              "decision": "SKIP_NON_VERIFIED",
+              "detail": "INVALIDATED"
+            },
+            {
+              "method_id": "method::grip_lift_place",
+              "decision": "APPLICABLE",
+              "detail": "APPLICABLE"
+            }
+          ]
+        }
+      },
+      "unseen_transfer_results": {
+        "flat_folder_scene": {
+          "scene_id": "flat_folder_scene",
+          "solved": true,
+          "steps_used": 1,
+          "zero_shot_transfer": true,
+          "chosen_method": "method::grip_lift_place",
+          "decisions": [
+            {
+              "method_id": "method::flat_push",
+              "decision": "SKIP_NON_VERIFIED",
+              "detail": "INVALIDATED"
+            },
+            {
+              "method_id": "method::grip_lift_place",
+              "decision": "APPLICABLE",
+              "detail": "APPLICABLE"
+            }
+          ]
+        },
+        "heavy_mug_scene": {
+          "scene_id": "heavy_mug_scene",
+          "solved": true,
+          "steps_used": 1,
+          "zero_shot_transfer": true,
+          "chosen_method": "method::grip_lift_place",
+          "decisions": [
+            {
+              "method_id": "method::flat_push",
+              "decision": "SKIP_NON_VERIFIED",
+              "detail": "INVALIDATED"
+            },
+            {
+              "method_id": "method::grip_lift_place",
+              "decision": "APPLICABLE",
+              "detail": "APPLICABLE"
+            }
+          ]
+        },
+        "tall_glass_scene": {
+          "scene_id": "tall_glass_scene",
+          "solved": true,
+          "steps_used": 1,
+          "zero_shot_transfer": true,
+          "chosen_method": "method::grip_lift_place",
+          "decisions": [
+            {
+              "method_id": "method::flat_push",
+              "decision": "SKIP_NON_VERIFIED",
+              "detail": "INVALIDATED"
+            },
+            {
+              "method_id": "method::grip_lift_place",
+              "decision": "APPLICABLE",
+              "detail": "APPLICABLE"
+            }
+          ]
+        }
+      },
+      "unseen_transfer_interactions": 3,
+      "trajectory": [
+        {
+          "phase": "explore",
+          "scene_id": "book_scene",
+          "action": "flat_push",
+          "succeeded": true,
+          "reason": ""
+        },
+        {
+          "phase": "explore",
+          "scene_id": "book_scene",
+          "action": "grip_lift_place",
+          "succeeded": true,
+          "reason": ""
+        },
+        {
+          "phase": "explore",
+          "scene_id": "book_scene",
+          "action": "lever_slide",
+          "succeeded": false,
+          "reason": "MISSING_LEVER_READY"
+        },
+        {
+          "phase": "explore",
+          "scene_id": "brick_scene",
+          "action": "flat_push",
+          "succeeded": false,
+          "reason": "FRICTION_STUCK"
+        },
+        {
+          "phase": "explore",
+          "scene_id": "brick_scene",
+          "action": "grip_lift_place",
+          "succeeded": true,
+          "reason": ""
+        },
+        {
+          "phase": "explore",
+          "scene_id": "brick_scene",
+          "action": "lever_slide",
+          "succeeded": true,
+          "reason": ""
+        },
+        {
+          "phase": "explore",
+          "scene_id": "cup_scene",
+          "action": "flat_push",
+          "succeeded": false,
+          "reason": "TILT_SPILL"
+        },
+        {
+          "phase": "explore",
+          "scene_id": "cup_scene",
+          "action": "grip_lift_place",
+          "succeeded": true,
+          "reason": ""
+        },
+        {
+          "phase": "explore",
+          "scene_id": "cup_scene",
+          "action": "lever_slide",
+          "succeeded": false,
+          "reason": "TILT_SPILL"
+        },
+        {
+          "phase": "transfer",
+          "scene_id": "book_scene",
+          "action": "grip_lift_place",
+          "succeeded": true,
+          "reason": "",
+          "source": "PARAM_METHOD"
+        },
+        {
+          "phase": "transfer",
+          "scene_id": "cup_scene",
+          "action": "grip_lift_place",
+          "succeeded": true,
+          "reason": "",
+          "source": "PARAM_METHOD"
+        },
+        {
+          "phase": "transfer",
+          "scene_id": "brick_scene",
+          "action": "grip_lift_place",
+          "succeeded": true,
+          "reason": "",
+          "source": "PARAM_METHOD"
+        },
+        {
+          "phase": "transfer",
+          "scene_id": "flat_folder_scene",
+          "action": "grip_lift_place",
+          "succeeded": true,
+          "reason": "",
+          "source": "PARAM_METHOD"
+        },
+        {
+          "phase": "transfer",
+          "scene_id": "heavy_mug_scene",
+          "action": "grip_lift_place",
+          "succeeded": true,
+          "reason": "",
+          "source": "PARAM_METHOD"
+        },
+        {
+          "phase": "transfer",
+          "scene_id": "tall_glass_scene",
+          "action": "grip_lift_place",
+          "succeeded": true,
+          "reason": "",
+          "source": "PARAM_METHOD"
+        }
+      ]
+    },
+    "v41_style_global_reset": {
+      "mode": "v41_style_global_reset",
+      "init_explore_interactions": 9,
+      "post_perturbation_interactions": 12,
+      "total_canonical_interactions": 21,
+      "unaffected_laws_preserved": [],
+      "post_results": {
+        "book_scene": {
+          "scene_id": "book_scene",
+          "solved": true,
+          "steps_used": 1,
+          "zero_shot_transfer": true,
+          "chosen_method": "method::grip_lift_place",
+          "decisions": [
+            {
+              "method_id": "method::grip_lift_place",
+              "decision": "APPLICABLE",
+              "detail": "APPLICABLE"
+            }
+          ]
+        },
+        "cup_scene": {
+          "scene_id": "cup_scene",
+          "solved": true,
+          "steps_used": 1,
+          "zero_shot_transfer": true,
+          "chosen_method": "method::grip_lift_place",
+          "decisions": [
+            {
+              "method_id": "method::grip_lift_place",
+              "decision": "APPLICABLE",
+              "detail": "APPLICABLE"
+            }
+          ]
+        },
+        "brick_scene": {
+          "scene_id": "brick_scene",
+          "solved": true,
+          "steps_used": 1,
+          "zero_shot_transfer": true,
+          "chosen_method": "method::grip_lift_place",
+          "decisions": [
+            {
+              "method_id": "method::grip_lift_place",
+              "decision": "APPLICABLE",
+              "detail": "APPLICABLE"
+            }
+          ]
+        }
+      },
+      "unseen_transfer_results": {
+        "flat_folder_scene": {
+          "scene_id": "flat_folder_scene",
+          "solved": true,
+          "steps_used": 1,
+          "zero_shot_transfer": true,
+          "chosen_method": "method::grip_lift_place",
+          "decisions": [
+            {
+              "method_id": "method::grip_lift_place",
+              "decision": "APPLICABLE",
+              "detail": "APPLICABLE"
+            }
+          ]
+        },
+        "heavy_mug_scene": {
+          "scene_id": "heavy_mug_scene",
+          "solved": true,
+          "steps_used": 1,
+          "zero_shot_transfer": true,
+          "chosen_method": "method::grip_lift_place",
+          "decisions": [
+            {
+              "method_id": "method::grip_lift_place",
+              "decision": "APPLICABLE",
+              "detail": "APPLICABLE"
+            }
+          ]
+        },
+        "tall_glass_scene": {
+          "scene_id": "tall_glass_scene",
+          "solved": true,
+          "steps_used": 1,
+          "zero_shot_transfer": true,
+          "chosen_method": "method::grip_lift_place",
+          "decisions": [
+            {
+              "method_id": "method::grip_lift_place",
+              "decision": "APPLICABLE",
+              "detail": "APPLICABLE"
+            }
+          ]
+        }
+      },
+      "unseen_transfer_interactions": 3,
+      "trajectory": [
+        {
+          "phase": "explore",
+          "scene_id": "book_scene",
+          "action": "flat_push",
+          "succeeded": true,
+          "reason": ""
+        },
+        {
+          "phase": "explore",
+          "scene_id": "book_scene",
+          "action": "grip_lift_place",
+          "succeeded": true,
+          "reason": ""
+        },
+        {
+          "phase": "explore",
+          "scene_id": "book_scene",
+          "action": "lever_slide",
+          "succeeded": false,
+          "reason": "MISSING_LEVER_READY"
+        },
+        {
+          "phase": "explore",
+          "scene_id": "brick_scene",
+          "action": "flat_push",
+          "succeeded": false,
+          "reason": "FRICTION_STUCK"
+        },
+        {
+          "phase": "explore",
+          "scene_id": "brick_scene",
+          "action": "grip_lift_place",
+          "succeeded": true,
+          "reason": ""
+        },
+        {
+          "phase": "explore",
+          "scene_id": "brick_scene",
+          "action": "lever_slide",
+          "succeeded": true,
+          "reason": ""
+        },
+        {
+          "phase": "explore",
+          "scene_id": "cup_scene",
+          "action": "flat_push",
+          "succeeded": false,
+          "reason": "TILT_SPILL"
+        },
+        {
+          "phase": "explore",
+          "scene_id": "cup_scene",
+          "action": "grip_lift_place",
+          "succeeded": true,
+          "reason": ""
+        },
+        {
+          "phase": "explore",
+          "scene_id": "cup_scene",
+          "action": "lever_slide",
+          "succeeded": false,
+          "reason": "TILT_SPILL"
+        },
+        {
+          "phase": "explore",
+          "scene_id": "book_scene",
+          "action": "flat_push",
+          "succeeded": false,
+          "reason": "ENV_SURFACE_STICKY"
+        },
+        {
+          "phase": "explore",
+          "scene_id": "book_scene",
+          "action": "grip_lift_place",
+          "succeeded": true,
+          "reason": ""
+        },
+        {
+          "phase": "explore",
+          "scene_id": "book_scene",
+          "action": "lever_slide",
+          "succeeded": false,
+          "reason": "MISSING_LEVER_READY"
+        },
+        {
+          "phase": "explore",
+          "scene_id": "brick_scene",
+          "action": "flat_push",
+          "succeeded": false,
+          "reason": "ENV_SURFACE_STICKY"
+        },
+        {
+          "phase": "explore",
+          "scene_id": "brick_scene",
+          "action": "grip_lift_place",
+          "succeeded": true,
+          "reason": ""
+        },
+        {
+          "phase": "explore",
+          "scene_id": "brick_scene",
+          "action": "lever_slide",
+          "succeeded": true,
+          "reason": ""
+        },
+        {
+          "phase": "explore",
+          "scene_id": "cup_scene",
+          "action": "flat_push",
+          "succeeded": false,
+          "reason": "ENV_SURFACE_STICKY"
+        },
+        {
+          "phase": "explore",
+          "scene_id": "cup_scene",
+          "action": "grip_lift_place",
+          "succeeded": true,
+          "reason": ""
+        },
+        {
+          "phase": "explore",
+          "scene_id": "cup_scene",
+          "action": "lever_slide",
+          "succeeded": false,
+          "reason": "TILT_SPILL"
+        },
+        {
+          "phase": "transfer",
+          "scene_id": "book_scene",
+          "action": "grip_lift_place",
+          "succeeded": true,
+          "reason": "",
+          "source": "PARAM_METHOD"
+        },
+        {
+          "phase": "transfer",
+          "scene_id": "cup_scene",
+          "action": "grip_lift_place",
+          "succeeded": true,
+          "reason": "",
+          "source": "PARAM_METHOD"
+        },
+        {
+          "phase": "transfer",
+          "scene_id": "brick_scene",
+          "action": "grip_lift_place",
+          "succeeded": true,
+          "reason": "",
+          "source": "PARAM_METHOD"
+        },
+        {
+          "phase": "transfer",
+          "scene_id": "flat_folder_scene",
+          "action": "grip_lift_place",
+          "succeeded": true,
+          "reason": "",
+          "source": "PARAM_METHOD"
+        },
+        {
+          "phase": "transfer",
+          "scene_id": "heavy_mug_scene",
+          "action": "grip_lift_place",
+          "succeeded": true,
+          "reason": "",
+          "source": "PARAM_METHOD"
+        },
+        {
+          "phase": "transfer",
+          "scene_id": "tall_glass_scene",
+          "action": "grip_lift_place",
+          "succeeded": true,
+          "reason": "",
+          "source": "PARAM_METHOD"
+        }
+      ]
+    },
+    "post_perturbation_interactions_saved": 9,
+    "trajectories_differ": true
+  }
+}

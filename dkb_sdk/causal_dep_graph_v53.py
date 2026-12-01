@@ -90,6 +90,7 @@ class RepairTransactionV53:
     impact: ImpactAnalysisV53
     snapshot_before: Dict[str, Any]
     rolled_back: bool = False
+    finalized: bool = False
     timestamp_ns: int = field(default_factory=time.time_ns)
 
 
@@ -419,7 +420,7 @@ class CausalDepGraphV53:
         - Uses strictly monotonic law versions (`version += 1`) on rollback so versions NEVER regress,
           while advancing any directly-preceding active LIFO transaction's expected post-version on that law."""
         tx = self.tx_history.get(tx_id)
-        if tx is None or tx.rolled_back:
+        if tx is None or tx.rolled_back or tx.finalized:
             return False
         if not self._active_tx_stack or self._active_tx_stack[-1] != tx_id:
             raise ValueError(f"NON_LIFO_ROLLBACK_REJECTED:requested={tx_id},latest_active={self._active_tx_stack[-1] if self._active_tx_stack else None}")
@@ -428,21 +429,34 @@ class CausalDepGraphV53:
         post_law_states: Dict[str, Tuple[str, int]] = delta["post_law_states"]
         prev_law_states: Dict[str, Tuple[str, int]] = delta["prev_law_states"]
 
-        # Atomic pre-rollback conflict check: verify NO affected law was mutated after `tx`!
+        # Atomic pre-rollback conflict check (Counterexamples E, F & G):
+        # 1) Verify NO affected law was mutated or deleted after `tx`.
+        # 2) Verify NO action binding to be restored points to a missing or REVOKED law!
         conflicts: List[Dict[str, Any]] = []
         for lid, (exp_st, exp_ver) in post_law_states.items():
             cur = self.laws.get(lid)
             if cur is None:
-                conflicts.append({"law_id": lid, "expected": (exp_st, exp_ver), "actual": None})
+                conflicts.append({"kind": "LAW_MODIFIED", "law_id": lid, "expected": (exp_st, exp_ver), "actual": None})
             elif cur.status != exp_st or cur.version != exp_ver:
-                conflicts.append({"law_id": lid, "expected": (exp_st, exp_ver), "actual": (cur.status, cur.version)})
+                conflicts.append({"kind": "LAW_MODIFIED", "law_id": lid, "expected": (exp_st, exp_ver), "actual": (cur.status, cur.version)})
+        for aid, ab in delta["removed_bindings"].items():
+            if aid not in self.action_bindings:
+                target_law = self.laws.get(ab.law_id)
+                if target_law is None or target_law.status == "REVOKED":
+                    conflicts.append({
+                        "kind": "BINDING_TARGET_LAW_REVOKED_OR_MISSING",
+                        "action_id": aid,
+                        "law_id": ab.law_id,
+                        "law_status": None if target_law is None else target_law.status,
+                    })
         if conflicts:
             self.audit_log.append({
                 "event": "ROLLBACK_REJECTED_CONFLICT",
                 "tx_id": tx_id,
                 "conflicts": conflicts,
             })
-            raise ValueError(f"ROLLBACK_CONFLICT_LAW_MODIFIED:tx_id={tx_id},conflicts={conflicts}")
+            prefix = "ROLLBACK_CONFLICT_LAW_MODIFIED" if any(c["kind"] == "LAW_MODIFIED" for c in conflicts) else "ROLLBACK_CONFLICT_REVOKED_OR_MISSING_LAW_BINDING"
+            raise ValueError(f"{prefix}:tx_id={tx_id},conflicts={conflicts}")
 
         # All checks passed — commit atomic inverse-op rollback with strictly monotonic versions!
         self._active_tx_stack.pop()
@@ -485,6 +499,32 @@ class CausalDepGraphV53:
         })
         return True
 
+    def finalize_tx(self, tx_id: str, reason: str = "") -> bool:
+        """P2 FIX (Claude Rev 4 Observation H): Explicitly commit/finalize the top-of-stack transaction
+        so a conflicted rollback no longer permanently blocks older LIFO transactions or grows the stack.
+        - Requires non-empty `reason` (`ValueError`).
+        - Enforces strict LIFO top-of-stack (`ValueError`).
+        - Marks `tx.finalized = True`, pops from `_active_tx_stack`, increments `graph_version`, and logs `FINALIZE_TX`."""
+        if not isinstance(reason, str) or not reason.strip():
+            raise ValueError("EMPTY_FINALIZE_REASON")
+        tx = self.tx_history.get(tx_id)
+        if tx is None:
+            raise KeyError(f"UNKNOWN_TX:{tx_id}")
+        if tx.rolled_back or tx.finalized:
+            return False
+        if not self._active_tx_stack or self._active_tx_stack[-1] != tx_id:
+            raise ValueError(f"NON_LIFO_FINALIZE_REJECTED:requested={tx_id},latest_active={self._active_tx_stack[-1] if self._active_tx_stack else None}")
+        self._active_tx_stack.pop()
+        tx.finalized = True
+        self.graph_version += 1
+        self.audit_log.append({
+            "event": "FINALIZE_TX",
+            "tx_id": tx_id,
+            "reason": reason.strip(),
+            "new_version": self.graph_version,
+        })
+        return True
+
     def revalidate_law(self, law_id: str, passed: bool, evidence: str = "") -> str:
         """P1 FIX (Counterexample 5): Strict state-transition constraints!
         - `evidence` MUST be non-empty (`ValueError`).
@@ -500,8 +540,20 @@ class CausalDepGraphV53:
         node.status = new_status
         node.version += 1
         node.revalidation_log.append({"passed": passed, "evidence": evidence.strip(), "version": node.version})
+        evicted_bindings: List[str] = []
+        if new_status == "REVOKED":
+            for aid in sorted(list(self._law_to_actions.get(law_id, set()))):
+                ab = self.action_bindings.pop(aid, None)
+                if ab is not None:
+                    self._law_to_actions.get(law_id, set()).discard(aid)
+                    for o in ab.var_binding.values():
+                        self._obj_to_actions.get(o, set()).discard(aid)
+                    evicted_bindings.append(aid)
         self.graph_version += 1
-        self.audit_log.append({"event": "REVALIDATE_LAW", "law_id": law_id, "status": new_status, "evidence": evidence.strip()})
+        self.audit_log.append({
+            "event": "REVALIDATE_LAW", "law_id": law_id, "status": new_status,
+            "evidence": evidence.strip(), "evicted_bindings": evicted_bindings,
+        })
         return new_status
 
 
