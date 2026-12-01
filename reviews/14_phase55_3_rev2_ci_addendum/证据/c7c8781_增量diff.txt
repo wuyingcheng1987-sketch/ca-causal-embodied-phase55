@@ -1,0 +1,27 @@
+diff --git a/.github/workflows/phase55_ci.yml b/.github/workflows/phase55_ci.yml
+index a9c29a4..33c897e 100644
+--- a/.github/workflows/phase55_ci.yml
++++ b/.github/workflows/phase55_ci.yml
+@@ -23,6 +23,11 @@ jobs:
+         with:
+           python-version: ${{ matrix.python-version }}
+ 
++      - name: Install requirements_phase52.txt (NumPy)
++        run: |
++          python3 -m pip install --upgrade pip
++          python3 -m pip install -r requirements_phase52.txt
++
+       - name: Verify SHA256SUMS (if present)
+         run: |
+           if [ -f SHA256SUMS.txt ]; then
+diff --git a/SHA256SUMS.txt b/SHA256SUMS.txt
+index a76ff4b..825715e 100644
+--- a/SHA256SUMS.txt
++++ b/SHA256SUMS.txt
+@@ -1,5 +1,5 @@
+ bb9d83795ebedfeddbd582a607213b28c6c22c95cc0be7b4220ff6f1d5208660  .github/PULL_REQUEST_TEMPLATE.md
+-3f25324e55f22e243c58dc153be781bd5e82ef7d7f9acbdc278507029b48af28  .github/workflows/phase55_ci.yml
++fe55d0bf14f90f2b098301d6afb09396c14d0dbbfee4872a29f1042e7003ec16  .github/workflows/phase55_ci.yml
+ 653837820daf5fea9870de3703a3f67e22ccb114faa265119939f4c13ad25b5b  .gitignore
+ 07491a298003572b9aeeef75fb8bfb6328bf8644a84b90ad1e3fdc3a4afe72cc  MANIFEST_SHA256_PHASE55_2_REV4.json
+ 9693169b288b3f792f53d295540e381a45e121f2796c9523be5a6942e1c6d13e  MANIFEST_SHA256_V41.json

@@ -1,0 +1,15 @@
+verify-matrix (3.12)	Verify 122 frozen v41.0.0 baseline files 122/122 frozen v41.0.0 files verified byte-identical.
+verify-matrix (3.12)	Run latest Phase 55 gate (standard) [Cross-Scene Benchmark] depgraph_post_pert=3 | global_reset_post_pert=12 | saved=9 | trajectories_differ=True | unseen_zero_shot_steps=3/3
+verify-matrix (3.12)	Run latest Phase 55 gate (standard) PHASE 55.3 REV 2 GATE PASSED in 15.377s! total_tests=44
+verify-matrix (3.12)	Run latest Phase 55 gate (python3 -O) [Cross-Scene Benchmark] depgraph_post_pert=3 | global_reset_post_pert=12 | saved=9 | trajectories_differ=True | unseen_zero_shot_steps=3/3
+verify-matrix (3.12)	Run latest Phase 55 gate (python3 -O) PHASE 55.3 REV 2 GATE PASSED in 12.98s! total_tests=44
+verify-matrix (3.11)	Verify 122 frozen v41.0.0 baseline files 122/122 frozen v41.0.0 files verified byte-identical.
+verify-matrix (3.11)	Run latest Phase 55 gate (standard) [Cross-Scene Benchmark] depgraph_post_pert=3 | global_reset_post_pert=12 | saved=9 | trajectories_differ=True | unseen_zero_shot_steps=3/3
+verify-matrix (3.11)	Run latest Phase 55 gate (standard) PHASE 55.3 REV 2 GATE PASSED in 13.848s! total_tests=44
+verify-matrix (3.11)	Run latest Phase 55 gate (python3 -O) [Cross-Scene Benchmark] depgraph_post_pert=3 | global_reset_post_pert=12 | saved=9 | trajectories_differ=True | unseen_zero_shot_steps=3/3
+verify-matrix (3.11)	Run latest Phase 55 gate (python3 -O) PHASE 55.3 REV 2 GATE PASSED in 11.54s! total_tests=44
+verify-matrix (3.13)	Verify 122 frozen v41.0.0 baseline files 122/122 frozen v41.0.0 files verified byte-identical.
+verify-matrix (3.13)	Run latest Phase 55 gate (standard) [Cross-Scene Benchmark] depgraph_post_pert=3 | global_reset_post_pert=12 | saved=9 | trajectories_differ=True | unseen_zero_shot_steps=3/3
+verify-matrix (3.13)	Run latest Phase 55 gate (standard) PHASE 55.3 REV 2 GATE PASSED in 14.677s! total_tests=44
+verify-matrix (3.13)	Run latest Phase 55 gate (python3 -O) [Cross-Scene Benchmark] depgraph_post_pert=3 | global_reset_post_pert=12 | saved=9 | trajectories_differ=True | unseen_zero_shot_steps=3/3
+verify-matrix (3.13)	Run latest Phase 55 gate (python3 -O) PHASE 55.3 REV 2 GATE PASSED in 12.724s! total_tests=44
