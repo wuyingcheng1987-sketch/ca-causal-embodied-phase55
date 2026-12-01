@@ -1,0 +1,15 @@
+# Python 3.13：与原始 gate 报告的差异 3 处
+   /elapsed_s: 原始 10.178 -> 重跑 12.424
+   /runtime/optimize_flag: 原始 1 -> 重跑 0
+   /runtime/python_version: 原始 3.11.2 -> 重跑 3.13.18
+# Python 3.11：与原始 gate 报告的差异 3 处
+   /elapsed_s: 原始 10.178 -> 重跑 12.695
+   /runtime/optimize_flag: 原始 1 -> 重跑 0
+   /runtime/python_version: 原始 3.11.2 -> 重跑 3.11.18
+# Python 3.12：与原始 gate 报告的差异 3 处
+   /elapsed_s: 原始 10.178 -> 重跑 13.395
+   /runtime/optimize_flag: 原始 1 -> 重跑 0
+   /runtime/python_version: 原始 3.11.2 -> 重跑 3.12.3
+# Python O：与原始 gate 报告的差异 2 处
+   /elapsed_s: 原始 10.178 -> 重跑 11.079
+   /runtime/python_version: 原始 3.11.2 -> 重跑 3.13.18

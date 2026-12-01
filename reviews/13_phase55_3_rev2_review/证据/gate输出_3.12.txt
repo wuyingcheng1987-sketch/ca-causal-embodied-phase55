@@ -1,0 +1,9 @@
+== 3.12 (/tmp/claude-0/-home-user/b16d7a29-8f5d-5a8d-841e-d73f4da6f4d2/scratchpad/venv3.12/bin/python)
+3.12.3 numpy 2.5.5
+py_compile -W error (新增/修改文件): OK
+SHA256SUMS: OK
+  """dkb_sdk/relational_causal_v33.py — Phase 44 (v33.0.0) Name-Agnostic Causal Equivalence Classes
+=== Phase 55.3 (Rev 2) Gate Runner (Cross-Scene Induction + DepGraph P1/P2 & Fuzz) ===
+[Cross-Scene Benchmark] depgraph_post_pert=3 | global_reset_post_pert=12 | saved=9 | trajectories_differ=True | unseen_zero_shot_steps=3/3
+PHASE 55.3 REV 2 GATE PASSED in 13.395s! total_tests=44
+rc=0

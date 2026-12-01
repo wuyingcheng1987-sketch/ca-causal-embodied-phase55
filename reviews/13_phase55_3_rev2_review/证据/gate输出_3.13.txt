@@ -1,0 +1,9 @@
+== 3.13 (python3)
+3.13.18 numpy 2.5.3
+py_compile -W error (新增/修改文件): OK
+SHA256SUMS: OK
+  - `plan_multistep_v33()` generates 2–4 step symbolic plans over aligned $(\Phi, \Psi)$ laws,
+=== Phase 55.3 (Rev 2) Gate Runner (Cross-Scene Induction + DepGraph P1/P2 & Fuzz) ===
+[Cross-Scene Benchmark] depgraph_post_pert=3 | global_reset_post_pert=12 | saved=9 | trajectories_differ=True | unseen_zero_shot_steps=3/3
+PHASE 55.3 REV 2 GATE PASSED in 12.424s! total_tests=44
+rc=0

@@ -22,6 +22,7 @@
 | 10 | `10_phase55_2_rev3_review/` | Phase 55.2 Rev 3 | CONDITIONAL PASS：逆操作回滚可以绕过 REVOKED 终态，版本号倒退（P0） |
 | 11 | `11_phase55_2_rev4_review/` | Phase 55.2 Rev 4 | PASS：无 P0；模糊测试 2,000 条序列 0 违例；遗留 1 项 P1（绑定恢复后指向已撤销规律）和 1 项 P2（冲突后栈阻塞） |
 | 12 | `12_phase55_3_readiness_reply/` | 55.2 结项与 55.3 开工简报 | 事实核对一致；列出方案 A / B 的权衡和 55.3 基准设计参考，由负责人决定 |
+| 13 | `13_phase55_3_rev2_review/` | Phase 55.3 Rev 2（PR #1，`dev/phase55-3`） | CONDITIONAL PASS：基准节省主要来自基线的重新探索，负向对照基线不一致（P1）；CI 未安装 numpy，全部失败（P1）；不适用条件归纳误拒合法场景（P1）；Rev 4 遗留项已关闭 |
 
 ## 说明
 

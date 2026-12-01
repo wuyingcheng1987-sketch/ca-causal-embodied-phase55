@@ -1,0 +1,13 @@
+  method::flat_push: 正例 ('book_scene',) 负例 ('brick_scene', 'cup_scene') 触发属性 ['contact_medium', 'contact_small', 'high_friction', 'rigid_heavy', 'tilt_sensitive', 'upright_required']
+  method::grip_lift_place: 正例 ('book_scene', 'brick_scene', 'cup_scene') 负例 () 触发属性 []
+  method::lever_slide: 正例 ('brick_scene',) 负例 ('book_scene', 'cup_scene') 触发属性 ['contact_large', 'contact_small', 'low_friction', 'tilt_sensitive', 'upright_required']
+  失败原因： {'book_scene/lever_slide': 'MISSING_LEVER_READY', 'brick_scene/flat_push': 'FRICTION_STUCK', 'cup_scene/flat_push': 'TILT_SPILL', 'cup_scene/lever_slide': 'TILT_SPILL'}
+== 反例 L-1：中等接触面、低摩擦、可平推的物体，被错误拒绝 flat_push
+  环境实际：flat_push 成功 = True | 方法判定： (False, 'INAPPLICABLE_ATTRS:contact_medium')
+== 反例 L-2：具备 lever_ready 的低摩擦刚体，被错误拒绝 lever_slide（book 的失败原因是缺少 lever_ready 状态，却被归为属性）
+  环境实际：lever_slide 成功 = True | 方法判定： (False, 'INAPPLICABLE_ATTRS:contact_large,low_friction')
+  求解结果： {'solved': True, 'steps_used': 3, 'zero_shot_transfer': False, 'chosen_method': 'fallback::lever_slide'}
+== 反例 M：“未见场景”与训练场景对比
+  flat_folder_scene: 与训练场景完全相同 = ['book_scene']
+  heavy_mug_scene: 与训练场景完全相同 = 否（新组合）
+  tall_glass_scene: 与训练场景完全相同 = ['cup_scene']

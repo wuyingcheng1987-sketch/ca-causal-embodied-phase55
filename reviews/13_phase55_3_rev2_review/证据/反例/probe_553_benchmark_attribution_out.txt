@@ -1,0 +1,7 @@
+== 反例 J：负向对照沿用正向基准的基线定义（清空后重新探索）
+  三类约束全部失效：depgraph = 9，reset_reexplore = 18，节省 = 9（gate 报告的负向对照为 0）
+  仅 surface_sticky 局部失效：depgraph = 3，reset_reexplore = 12，节省 = 9
+  -> 局部扰动与全局扰动下“节省”相同，节省主要来自基线的 9 次重新探索，而非扰动局部性。
+== 反例 K：不使用依赖图的字典定向失效
+  surface_sticky：depgraph = 3，dict_targeted = 3
+  -> 在一对一的 ACTION_ENV_CONSTRAINT_MAP 下，依赖图相对一个字典查表没有额外收益；且扰动对应的约束标签由基准直接告知（未经检测）。

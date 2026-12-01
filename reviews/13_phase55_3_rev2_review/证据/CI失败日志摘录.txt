@@ -1,0 +1,9 @@
+verify-matrix (3.12)	Run latest Phase 55 gate (standard)	2026-12-01T19:08:23.8927733Z Running run_phase55_3_gate.py
+verify-matrix (3.12)	Run latest Phase 55 gate (standard)	2026-12-01T19:08:23.9771741Z ModuleNotFoundError: No module named 'numpy'
+verify-matrix (3.12)	Run latest Phase 55 gate (standard)	2026-12-01T19:08:23.9846689Z ##[error]Process completed with exit code 1.
+verify-matrix (3.13)	Run latest Phase 55 gate (standard)	2026-12-01T19:08:24.9846952Z Running run_phase55_3_gate.py
+verify-matrix (3.13)	Run latest Phase 55 gate (standard)	2026-12-01T19:08:25.2536170Z ModuleNotFoundError: No module named 'numpy'
+verify-matrix (3.13)	Run latest Phase 55 gate (standard)	2026-12-01T19:08:25.2612496Z ##[error]Process completed with exit code 1.
+verify-matrix (3.11)	Run latest Phase 55 gate (standard)	2026-12-01T19:08:25.0351686Z Running run_phase55_3_gate.py
+verify-matrix (3.11)	Run latest Phase 55 gate (standard)	2026-12-01T19:08:25.5106553Z ModuleNotFoundError: No module named 'numpy'
+verify-matrix (3.11)	Run latest Phase 55 gate (standard)	2026-12-01T19:08:25.5182421Z ##[error]Process completed with exit code 1.
