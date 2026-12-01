@@ -1,0 +1,65 @@
+name: Phase 55 Gate CI
+
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ main, "dev/phase55-*" ]
+
+jobs:
+  verify-matrix:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Verify SHA256SUMS (if present)
+        run: |
+          if [ -f SHA256SUMS.txt ]; then
+            sha256sum -c --quiet SHA256SUMS.txt
+          fi
+
+      - name: Verify 122 frozen v41.0.0 baseline files
+        run: |
+          python3 - << 'PY'
+          import hashlib, json, pathlib, sys
+          m = json.loads(pathlib.Path("MANIFEST_SHA256_V41.json").read_text(encoding="utf-8"))
+          assert len(m["files"]) == 122, f"Expected 122 files, got {len(m['files'])}"
+          bad = []
+          for rel, meta in m["files"].items():
+              p = pathlib.Path(rel)
+              if not p.exists():
+                  bad.append(f"MISSING: {rel}")
+              elif hashlib.sha256(p.read_bytes()).hexdigest() != meta["sha256"]:
+                  bad.append(f"MODIFIED: {rel}")
+          if bad:
+              print("\n".join(bad))
+              sys.exit(1)
+          print("122/122 frozen v41.0.0 files verified byte-identical.")
+          PY
+
+      - name: Compile-check new/modified Phase 55 modules with -W error
+        run: |
+          python3 -W error -m py_compile dkb_sdk/causal_dep_graph_v53.py test_phase53_*.py run_phase55_*_gate.py
+
+      - name: Run latest Phase 55 gate (standard)
+        run: |
+          GATE=$(ls -1 run_phase55_*_gate.py | sort -V | tail -n 1)
+          echo "Running $GATE"
+          python3 "$GATE"
+
+      - name: Run latest Phase 55 gate (python3 -O)
+        run: |
+          GATE=$(ls -1 run_phase55_*_gate.py | sort -V | tail -n 1)
+          echo "Running $GATE under -O"
+          python3 -O "$GATE"
