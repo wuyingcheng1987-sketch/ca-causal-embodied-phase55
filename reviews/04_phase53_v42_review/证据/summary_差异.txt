@@ -1,0 +1,25 @@
+# 仅以下字段不同（计时、内存与运行环境）
+/elapsed_s: 原始 17.28 -> 重跑 15.345
+/exp1_math_gateway/section20_pre_revoke_verification_wall_ms: 原始 0.0687 -> 重跑 0.0541
+/exp1_math_gateway/true_flip_30step_3way_breakdown_512x512/full_numpy_median_ms: 原始 14.0645 -> 重跑 13.6316
+/exp1_math_gateway/true_flip_30step_3way_breakdown_512x512/inplace_direct_taps_median_ms: 原始 0.2884 -> 重跑 0.2626
+/exp1_math_gateway/true_flip_30step_3way_breakdown_512x512/trusted_input_validation_median_ms: 原始 0.0193 -> 重跑 0.0226
+/exp1_math_gateway/true_flip_30step_3way_breakdown_512x512/trusted_math_eval_median_ms: 原始 1.4058 -> 重跑 1.2903
+/exp1_math_gateway/true_flip_30step_3way_breakdown_512x512/trusted_state_update_median_ms: 原始 1.381 -> 重跑 1.238
+/exp1_math_gateway/true_flip_30step_3way_breakdown_512x512/trusted_total_median_ms: 原始 2.8007 -> 重跑 2.5344
+/exp1_math_gateway/true_flip_30step_3way_breakdown_512x512/trusted_vs_numpy_speedup: 原始 5.02 -> 重跑 5.38
+/exp4_1000_and_3000_regression/param_1000_8obj/A_software_ms: 原始 609.24 -> 重跑 576.77
+/exp4_1000_and_3000_regression/param_1000_8obj/C_software_ms: 原始 2918.46 -> 重跑 2523.42
+/exp4_1000_and_3000_regression/param_1000_8obj/software_time_ratio_c_over_a: 原始 4.79 -> 重跑 4.38
+/exp6_audited_semantic_physical_soft_rt_v42/cold_start_ms: 原始 175.2886 -> 重跑 192.0913
+/exp6_audited_semantic_physical_soft_rt_v42/ipc_ms/p50: 原始 0.1665 -> 重跑 0.1555
+/exp6_audited_semantic_physical_soft_rt_v42/ipc_ms/p95: 原始 0.3168 -> 重跑 0.1808
+/exp6_audited_semantic_physical_soft_rt_v42/peak_memory_kb: 原始 606.92 -> 重跑 657.04
+/exp6_audited_semantic_physical_soft_rt_v42/steady_state_e2e_ms/max: 原始 5.41 -> 重跑 4.4468
+/exp6_audited_semantic_physical_soft_rt_v42/steady_state_e2e_ms/min: 原始 3.3502 -> 重跑 2.8962
+/exp6_audited_semantic_physical_soft_rt_v42/steady_state_e2e_ms/p50: 原始 4.3104 -> 重跑 3.7608
+/exp6_audited_semantic_physical_soft_rt_v42/steady_state_e2e_ms/p95: 原始 4.9869 -> 重跑 4.0651
+/exp6_audited_semantic_physical_soft_rt_v42/steady_state_e2e_ms/p99: 原始 5.4018 -> 重跑 4.3339
+/exp6_audited_semantic_physical_soft_rt_v42/warmup_round_ms: 原始 5.2049 -> 重跑 4.7943
+/tested_runtime/numpy: 原始 2.1.3 -> 重跑 2.5.3
+/tested_runtime/python: 原始 3.11.2 -> 重跑 3.13.18

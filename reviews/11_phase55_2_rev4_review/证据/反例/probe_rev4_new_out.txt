@@ -1,0 +1,8 @@
+== 新反例 G：ACTION_SLOT_SWAP 事务之后，绑定所指的规律被判 REVOKED；回滚仍把该绑定恢复，指向已撤销规律
+  回滚成功；a1 绑定 = True -> law L | 该规律状态 = REVOKED | 审计 restored_bindings = ['a1']
+== 观察 H：一次回滚冲突之后，该事务一直留在栈顶，更早的事务再也无法回滚
+  回滚 TX53_0002：ROLLBACK_CONFLICT_LAW_MODIFIED
+  回滚 TX53_0001：NON_LIFO_ROLLBACK_REJECTED
+  当前活跃栈： ['TX53_0001', 'TX53_0002'] | 公开接口中是否有放弃/提交事务的方法： []
+== 核对 I：同一规律上三层嵌套事务，按 LIFO 回滚，状态复原、版本单调
+  A 版本序列： [1, 2, 3, 3, 3, 4, 5] | 单调递增 = True | 最终 A = VERIFIED B = VERIFIED

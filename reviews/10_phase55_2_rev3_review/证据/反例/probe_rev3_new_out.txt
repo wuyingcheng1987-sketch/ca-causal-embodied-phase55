@@ -1,0 +1,7 @@
+== 新反例 E：事务之后被判 REVOKED（终态）的规律，回滚后被静默恢复为 VERIFIED
+  回滚前：L = REVOKED version 3
+  回滚后：L = VERIFIED version 1 （终态被绕过，版本号倒退）
+  之后 revalidate_law 也不再受 REVOKED 终态约束
+== 新反例 F：事务之后重新注册（内容已更新）的规律，回滚后版本号倒退、状态被改回旧值
+  回滚前：M = NEEDS_REVALIDATION version 3 pre = ['p_new']
+  回滚后：M = VERIFIED version 1 pre = ['p_new'] （新内容被标成未经复验的 VERIFIED，且版本号低于回滚前）

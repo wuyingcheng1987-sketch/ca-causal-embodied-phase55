@@ -1,0 +1,3 @@
+--- python3 -O
+assert 是否生效（__debug__）: False
+分歧被拦截： GRAPH_AGENT_FAILCACHE_DIVERGENCE:graph=['__ghost__', 'act_0', 'act_1', 'act_10', 'act_11', 'act_12', 'act_13', 'act_2'],agent=['act_0', 'act_1', 'act_10', 'act_11', 'act_12', 'act_13', 'act_2']

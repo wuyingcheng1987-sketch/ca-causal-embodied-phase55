@@ -1,0 +1,3 @@
+OK
+[200x3 Head-to-Head] A=17263 | v41=9268 | v55_depgraph=9268 (post_evict_fail_preserved=2746, consistency_ok=392/392, identical_traces=200/200) | global_reset=11911
+PHASE 55.2 REV 4 GATE PASSED in 11.107s! total_tests=34

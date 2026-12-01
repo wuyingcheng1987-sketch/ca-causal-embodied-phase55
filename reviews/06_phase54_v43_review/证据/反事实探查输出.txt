@@ -1,0 +1,7 @@
+ctrl solved/mismatch (True, 0) interv solved/mismatch (True, 0)
+sem ctrl  ['unlock', 'prep', 'prep', 'prep', 'finish', 'finish', 'finish', 'unlock', 'prep', 'prep', 'prep', 'finish', 'finish', 'finish']
+sem interv ['unlock', 'prep', 'finish', 'unlock', 'prep', 'finish', 'prep', 'prep', 'finish', 'finish']
+kin ctrl  ['RIGHT', 'DOWN', 'DOWN', 'DOWN', 'RIGHT', 'RIGHT', 'RIGHT', 'RIGHT', 'DOWN', 'DOWN', 'DOWN', 'RIGHT', 'RIGHT', 'RIGHT']
+kin interv ['RIGHT', 'DOWN', 'RIGHT', 'RIGHT', 'DOWN', 'RIGHT', 'DOWN', 'DOWN', 'RIGHT', 'RIGHT']
+sem traces equal: False  kin traces equal: False
+100 seeds: kin diverged under reversal 95/100; same sem-kind sequence but different kin 0

@@ -1,0 +1,8 @@
+== Python 3.12
+3.12.3 numpy 2.5.5
+py_compile -W error (新增文件): OK
+[200x3 Head-to-Head] A=17263 | v41_local=9268 | v53_depgraph=9268 (saved vs v41: 0, fail_cache_preserved=3437) | global_reset=11911
+[200-Law DepGraph] direct=10 unaffected=190 repair_ms=6.7298 rollback_ms=24.0593
+PHASE 53.2 GATE PASSED in 10.585s! total_tests=26
+rc=0
+确定性 head-to-head 与原始报告一致: True

@@ -1,0 +1,9 @@
+== 反例 3：非 LIFO 回滚会丢失后续事务、并在再次回滚时重放已回滚的修改
+  回滚 tx1 后：L1 = VERIFIED | L2 = VERIFIED | tx2.rolled_back = False
+  再回滚 tx2 后：L1 = INVALIDATED （tx1 已回滚，却被重新置为 INVALIDATED）| L2 = VERIFIED
+== 反例 4：菱形无环图被误报为有环
+  A->B, A->C, B->D, C->D（无环）：cycle_detected = True | downstream = ('B', 'C', 'D')
+== 反例 5：状态机没有约束，REVOKED 可直接改回 VERIFIED，且不要求证据
+  修复后： INVALIDATED -> REVOKED -> VERIFIED
+== 反例 6：同一 law_id 重复注册，旧谓词索引残留，导致无关漂移误伤
+  L 已不再引用 old_pred，但 old_pred 漂移时 direct_laws = ('L',)

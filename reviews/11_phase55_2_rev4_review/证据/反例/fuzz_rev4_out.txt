@@ -1,0 +1,1 @@
+2,000 条随机序列，共 50000 次操作；不变量违例计数：{'version_decrease': 0, 'revoked_escape': 0, 'rejected_but_changed': 0, 'rollback_not_restored': 0, 'other_exception': 0}

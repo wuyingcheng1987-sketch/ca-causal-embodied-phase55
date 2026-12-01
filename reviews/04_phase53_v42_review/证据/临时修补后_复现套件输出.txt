@@ -1,0 +1,12 @@
+=== Phase 53 (dkb_sdk v42.0.0) Same-Bundle Reproducibility Suite (同包复现套件) ===
+[Exp 1] Math Gateway: unified_revocation=True random100_err=0
+[Exp 2] 4obj=1533->1084 8obj=4344->2550 16obj=6816->3402 br=758->659
+[Exp 3:200x3_dyn] A=17263 C_local=9268 C_global=11911
+[Exp 4] 1000_8obj net=31023 sw_ratio=4.38x | 3000_reg net=253 be=1440
+[Exp 5:Safety_CA] commits=205 missions=16 violations=0
+[Exp 6:Audited_RT_v42] cold_start_ready_ms=192.0913 warmup_ms=4.7943 steady_n=100 p50=3.7608ms p95=4.0651ms p99=4.3339ms max=4.4468ms distinct_traces=24 rlud_matches=0
+ALL PHASE 53 REPRODUCIBILITY CHECKS PASSED in 15.345s! Wrote ca_2d_phase53_summary.json
+
+real	0m15.525s
+user	0m16.404s
+sys	0m0.105s

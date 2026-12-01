@@ -1,0 +1,380 @@
+{
+  "schema_version": "43.0.0",
+  "sdk_version": "43.0.0",
+  "phase": 54,
+  "suite_classification": "SAME_BUNDLE_REPRODUCIBILITY_SUITE",
+  "tested_runtime_local": {
+    "python": "3.13.18",
+    "numpy": "2.5.3"
+  },
+  "zero_warnings_w_error_files_checked": 121,
+  "elapsed_s": 14.733,
+  "research_boundaries": {
+    "actuator_authority": false,
+    "external_physics_runtime_status": "NOT_EXECUTED",
+    "sensor_model_type": "SYNTHETIC_SENSOR_MODEL",
+    "budget_classification": "SOFT_REALTIME_PROCESS_ISOLATION",
+    "riemann_hypothesis_claim": "NONE"
+  },
+  "exp1_math_gateway": {
+    "merkle_node_mutation_blocked": true,
+    "true_flip_30step_3way_breakdown_512x512": {
+      "full_numpy_median_ms": 17.9555,
+      "trusted_input_validation_median_ms": 0.027,
+      "trusted_state_update_median_ms": 1.6075,
+      "trusted_math_eval_median_ms": 1.7151,
+      "trusted_total_median_ms": 3.3495,
+      "inplace_direct_taps_median_ms": 0.2838,
+      "trusted_vs_numpy_speedup": 5.36,
+      "exact_3way_match": true
+    },
+    "random_100_rules_cells_checked": 24896,
+    "random_100_rules_errors": 0,
+    "empirical_d4_homomorphism": {
+      "verification_type": "EMPIRICAL_HOMOMORPHISM_CHECK",
+      "replaces_complete_algebraic_proof": false,
+      "n_samples": 24,
+      "exact_matches": 24,
+      "homomorphism_holds_on_samples": true,
+      "riemann_hypothesis_claim": "NONE"
+    },
+    "public_methods_only_5": [
+      "compile_kernel",
+      "discover_period",
+      "execute_targets",
+      "invalidate_rule_version",
+      "prove_rule"
+    ],
+    "sdk_version": "41.0.0",
+    "adaptive_compute_regime_matrix": [
+      {
+        "selected_mode": "PERSISTENT_MERKLE_SPARSE_TARGET",
+        "reason": "low_target_count_and_sparse_updates",
+        "grid_shape": [
+          512,
+          512
+        ],
+        "n_targets": 4,
+        "changed_cells_per_step": 8,
+        "change_density": 3.1e-05,
+        "target_ratio": 1.5e-05,
+        "validation_bypassed": false
+      },
+      {
+        "selected_mode": "PERSISTENT_MERKLE_SPARSE_TARGET",
+        "reason": "low_target_count_and_sparse_updates",
+        "grid_shape": [
+          512,
+          512
+        ],
+        "n_targets": 32,
+        "changed_cells_per_step": 32,
+        "change_density": 0.000122,
+        "target_ratio": 0.000122,
+        "validation_bypassed": false
+      },
+      {
+        "selected_mode": "VERIFIED_FULL_NUMPY_EVOLVE",
+        "reason": "dense_targets_or_small_grid",
+        "grid_shape": [
+          64,
+          64
+        ],
+        "n_targets": 1024,
+        "changed_cells_per_step": 512,
+        "change_density": 0.125,
+        "target_ratio": 0.25,
+        "validation_bypassed": false
+      },
+      {
+        "selected_mode": "PERSISTENT_MERKLE_SPARSE_TARGET",
+        "reason": "low_target_count_and_sparse_updates",
+        "grid_shape": [
+          256,
+          256
+        ],
+        "n_targets": 16,
+        "changed_cells_per_step": 4,
+        "change_density": 6.1e-05,
+        "target_ratio": 0.000244,
+        "validation_bypassed": false
+      }
+    ],
+    "p0_section16_identity_8x8_exact": true,
+    "p0_section17_negative_target_rejected": true,
+    "section19_flip_8x8_exact": true,
+    "section19_sparse_512_wave_exact": true,
+    "section19_sparse_512_identity_exact": true,
+    "section19_all_rules_zero_error": true,
+    "section18_non_homologous_lightcone_checks": {
+      "rect_12x20_fixed_zero_exact": true,
+      "grid_512_wave_exact": true,
+      "grid_512_identity_exact": true,
+      "grid_512_flip_exact": true,
+      "all_passed": true
+    },
+    "p0_section19_revoked_rule_rejected_in_full_numpy": true,
+    "p0_section19_revoked_rule_rejected_in_sparse": true,
+    "section20_pre_revoke_coverage_label": "FULL_INDEPENDENT_LIGHTCONE",
+    "section20_pre_revoke_verification_wall_ms": 0.055,
+    "p0_section19_v41_toroidal_rule_id_blocks_execute_targets": true,
+    "p0_section19_v41_toroidal_rule_id_blocks_adaptive_sparse": true,
+    "p0_section19_v41_toroidal_rule_id_blocks_adaptive_full_numpy": true,
+    "p0_section19_v41_fixed_zero_version_id_blocks_adaptive_full_numpy": true,
+    "p0_section19_v41_fixed_zero_version_id_blocks_execute_targets": true,
+    "p0_section19_v41_all_unified_revocation_passed": true
+  },
+  "exp2_cross_scale_and_diversity": {
+    "train_interactions": 30,
+    "scales": {
+      "4_objects": {
+        "A": 1533,
+        "C": 1084,
+        "saved": 449,
+        "saved_pct": 29.29,
+        "preds_exact": 387,
+        "preds_total": 387
+      },
+      "8_objects": {
+        "A": 4344,
+        "C": 2550,
+        "saved": 1794,
+        "saved_pct": 41.3,
+        "preds_exact": 1040,
+        "preds_total": 1040
+      },
+      "16_objects": {
+        "A": 6816,
+        "C": 3402,
+        "saved": 3414,
+        "saved_pct": 50.09,
+        "preds_exact": 1834,
+        "preds_total": 1834
+      }
+    },
+    "binary_relation_8obj_40tasks": {
+      "train_steps": 12,
+      "A": 758,
+      "C": 659,
+      "net_saved": 87
+    },
+    "cond_branches_save_load": [
+      1,
+      1
+    ],
+    "verified_unconditional_laws": 1,
+    "equiv_verifier": "STRICT_EQUIVALENT"
+  },
+  "exp3_200_8obj_3x_dynamic": {
+    "A_no_laws": {
+      "solved": 200,
+      "groups": 200,
+      "total_interactions": 17263,
+      "actual_shifts": 597,
+      "local_repairs": 0
+    },
+    "C_native_local_repair": {
+      "solved": 200,
+      "groups": 200,
+      "total_interactions": 9268,
+      "actual_shifts": 546,
+      "local_repairs": 392
+    },
+    "C_native_global_reset": {
+      "solved": 200,
+      "groups": 200,
+      "total_interactions": 11911,
+      "actual_shifts": 579,
+      "local_repairs": 0
+    }
+  },
+  "exp4_1000_and_3000_regression": {
+    "param_1000_8obj": {
+      "A_interactions": 74495,
+      "A_software_ms": 564.18,
+      "C_interactions": 43442,
+      "C_software_ms": 2422.61,
+      "train": 30,
+      "net_saved": 31023,
+      "software_time_ratio_c_over_a": 4.29
+    },
+    "regression_3000_multiobj": {
+      "A": 28039,
+      "D": 27518,
+      "train": 268,
+      "net_saved": 253,
+      "break_even_n": 1440
+    }
+  },
+  "exp5_concurrency": {
+    "p0_v40_base": {
+      "p0_v39_base": {
+        "p0_v38_base": {
+          "p0_v37_base": {
+            "p0_v36_base": {
+              "p0_18_19_20_base": {
+                "p0_18_illegal_ca_values_rejected_on_init": true,
+                "p0_18_illegal_0_9_rejected_on_update": true,
+                "p0_19_unauthorized_none_metadata_vetoed": true,
+                "p0_20_exact_analytical_corner_clip_dist_zero": true,
+                "p0_20_clip_dist": 0.0,
+                "p0_20_safe_dist": 1.0,
+                "all_passed": true
+              },
+              "p0_section20_legacy_v34_rejected_on_init": true,
+              "p0_section20_legacy_v34_rejected_on_runtime_swap": true,
+              "p0_section20_legacy_v34_env_source_rejected": true,
+              "p0_section20_veto_reason": "UNTRUSTED_ENV_SOURCE_VETO:ImmutableEnvSourceV34",
+              "section21_nonzero_origin_scale_analytical_ok": true,
+              "all_passed": true
+            },
+            "p0_section19_intermediate_g2_hazard_caught": true,
+            "p0_section20_precommit_gate_prevents_commit": true,
+            "p0_section21_distinct_object_radius_enforced": true,
+            "all_passed": true
+          },
+          "p0_section21_builtin_executor_analytical_veto": true,
+          "p0_section21_veto_msg": "BUILTIN_ANALYTICAL_PRECOMMIT_VETO:substep=1",
+          "all_passed": true
+        },
+        "section22_txn_env_version_drift_vetoed": true,
+        "all_passed": true
+      },
+      "section24_concurrent_single_use_permit_exact_one": true,
+      "all_passed": true
+    },
+    "section22_shared_env_multi_executor_exact_one": true,
+    "section22_concurrent_env_update_stale_rejected": true,
+    "section22_stale_msg": "TRANSACTION_ENV_VERSION_DRIFT_VETO",
+    "section22_failed_txn_state_uncorrupted": true,
+    "shared_lock_scope": [
+      "ValidatedImmutableEnvSourceV41._env_lock",
+      "UnifiedSafetyAuditorV41._permit_lock"
+    ],
+    "all_passed": true
+  },
+  "exp5_extended_dynamic_ca": {
+    "native_executor_version": "41.0.0",
+    "direct_v41_executor_commits": 205,
+    "reuses_prior_matrix": false,
+    "total_instances": 32,
+    "bfs_dp_agreements": 32,
+    "executed_missions_zero_violation": 16,
+    "executed_ca4_zero_violation": 12,
+    "ca4_total_steps": 156,
+    "ca4_steps_with_4plus_distinct_frames": 156,
+    "total_executed_steps_logged": 205,
+    "violations": 0,
+    "regimes": {
+      "ca1_r12_d04": {
+        "ca_steps": 1,
+        "density": 0.04,
+        "obj_radius": 0.12,
+        "nonperiodic": false,
+        "instances": 8,
+        "bfs_dp_agreements": 8,
+        "reachable": 4,
+        "v41_executed_zero_violation": 4
+      },
+      "ca4_r12_d04": {
+        "ca_steps": 4,
+        "density": 0.04,
+        "obj_radius": 0.12,
+        "nonperiodic": false,
+        "instances": 8,
+        "bfs_dp_agreements": 8,
+        "reachable": 6,
+        "v41_executed_zero_violation": 6
+      },
+      "ca4_r16_d06_nonperiodic": {
+        "ca_steps": 4,
+        "density": 0.06,
+        "obj_radius": 0.16,
+        "nonperiodic": true,
+        "instances": 8,
+        "bfs_dp_agreements": 8,
+        "reachable": 3,
+        "v41_executed_zero_violation": 3
+      },
+      "ca4_r12_d10_multiobj": {
+        "ca_steps": 4,
+        "density": 0.1,
+        "obj_radius": 0.12,
+        "nonperiodic": true,
+        "instances": 8,
+        "bfs_dp_agreements": 8,
+        "reachable": 3,
+        "v41_executed_zero_violation": 3
+      }
+    }
+  },
+  "exp6_counterfactual_semantic_physical_soft_rt_v43": {
+    "native_benchmark_version": "43.0.0",
+    "coordinate_convention": "grid_(row,col): RIGHT/LEFT=col+/-1, DOWN/UP=row+/-1",
+    "cold_start_includes_worker_ready_handshake": true,
+    "cold_start_ms": 150.5428,
+    "warmup_round_excluded_from_steady_state": true,
+    "warmup_round_ok": true,
+    "warmup_round_ms": 4.0728,
+    "n_rounds": 100,
+    "rounds_succeeded": 100,
+    "semantic_driven_physical_commits": 1244,
+    "semantic_physical_mismatches": 0,
+    "distinct_kin_traces_count": 23,
+    "distinct_sem_traces_count": 23,
+    "counterfactual_same_seed_test": {
+      "seed": 54011,
+      "control_run1_vs_run2_identical": true,
+      "intervention_reversed_order_diverged": true,
+      "control_kin_trace": [
+        "RIGHT",
+        "DOWN",
+        "DOWN",
+        "DOWN",
+        "RIGHT",
+        "RIGHT",
+        "RIGHT",
+        "RIGHT",
+        "DOWN",
+        "DOWN",
+        "DOWN",
+        "RIGHT",
+        "RIGHT",
+        "RIGHT"
+      ],
+      "intervention_kin_trace": [
+        "RIGHT",
+        "DOWN",
+        "RIGHT",
+        "RIGHT",
+        "DOWN",
+        "RIGHT",
+        "DOWN",
+        "DOWN",
+        "RIGHT",
+        "RIGHT"
+      ]
+    },
+    "runtime_verified_semantic_causality": true,
+    "total_pre_action_predictions": 632,
+    "total_pre_action_predictions_exact": 632,
+    "steady_state_e2e_ms": {
+      "min": 2.6612,
+      "p50": 3.5434,
+      "p95": 5.0001,
+      "p99": 5.914,
+      "max": 8.1159
+    },
+    "ipc_ms": {
+      "p50": 0.1297,
+      "p95": 0.2084
+    },
+    "timeout_15ms_detected": true,
+    "worker_terminated_and_restarted_ok": true,
+    "peak_memory_kb": 666.47,
+    "budget_classification": "SOFT_REALTIME_PROCESS_ISOLATION",
+    "actuator_authority": false,
+    "external_physics_runtime_status": "NOT_EXECUTED",
+    "sensor_model_type": "SYNTHETIC_SENSOR_MODEL"
+  }
+}

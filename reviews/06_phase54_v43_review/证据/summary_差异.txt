@@ -1,0 +1,26 @@
+# 仅以下字段不同（计时、内存与运行环境）
+/elapsed_s: 原始 17.248 -> 重跑 14.733
+/exp1_math_gateway/section20_pre_revoke_verification_wall_ms: 原始 0.0643 -> 重跑 0.055
+/exp1_math_gateway/true_flip_30step_3way_breakdown_512x512/full_numpy_median_ms: 原始 13.7823 -> 重跑 17.9555
+/exp1_math_gateway/true_flip_30step_3way_breakdown_512x512/inplace_direct_taps_median_ms: 原始 0.2943 -> 重跑 0.2838
+/exp1_math_gateway/true_flip_30step_3way_breakdown_512x512/trusted_input_validation_median_ms: 原始 0.0201 -> 重跑 0.027
+/exp1_math_gateway/true_flip_30step_3way_breakdown_512x512/trusted_math_eval_median_ms: 原始 1.433 -> 重跑 1.7151
+/exp1_math_gateway/true_flip_30step_3way_breakdown_512x512/trusted_state_update_median_ms: 原始 1.3684 -> 重跑 1.6075
+/exp1_math_gateway/true_flip_30step_3way_breakdown_512x512/trusted_total_median_ms: 原始 2.8255 -> 重跑 3.3495
+/exp1_math_gateway/true_flip_30step_3way_breakdown_512x512/trusted_vs_numpy_speedup: 原始 4.88 -> 重跑 5.36
+/exp4_1000_and_3000_regression/param_1000_8obj/A_software_ms: 原始 615.66 -> 重跑 564.18
+/exp4_1000_and_3000_regression/param_1000_8obj/C_software_ms: 原始 2858.94 -> 重跑 2422.61
+/exp4_1000_and_3000_regression/param_1000_8obj/software_time_ratio_c_over_a: 原始 4.64 -> 重跑 4.29
+/exp6_counterfactual_semantic_physical_soft_rt_v43/cold_start_ms: 原始 177.0221 -> 重跑 150.5428
+/exp6_counterfactual_semantic_physical_soft_rt_v43/ipc_ms/p50: 原始 0.1585 -> 重跑 0.1297
+/exp6_counterfactual_semantic_physical_soft_rt_v43/ipc_ms/p95: 原始 0.2823 -> 重跑 0.2084
+/exp6_counterfactual_semantic_physical_soft_rt_v43/peak_memory_kb: 原始 616.74 -> 重跑 666.47
+/exp6_counterfactual_semantic_physical_soft_rt_v43/steady_state_e2e_ms/max: 原始 7.2871 -> 重跑 8.1159
+/exp6_counterfactual_semantic_physical_soft_rt_v43/steady_state_e2e_ms/min: 原始 3.2712 -> 重跑 2.6612
+/exp6_counterfactual_semantic_physical_soft_rt_v43/steady_state_e2e_ms/p50: 原始 4.2853 -> 重跑 3.5434
+/exp6_counterfactual_semantic_physical_soft_rt_v43/steady_state_e2e_ms/p95: 原始 4.786 -> 重跑 5.0001
+/exp6_counterfactual_semantic_physical_soft_rt_v43/steady_state_e2e_ms/p99: 原始 5.4478 -> 重跑 5.914
+/exp6_counterfactual_semantic_physical_soft_rt_v43/warmup_round_ms: 原始 4.9359 -> 重跑 4.0728
+/tested_runtime_local/numpy: 原始 2.1.3 -> 重跑 2.5.3
+/tested_runtime_local/python: 原始 3.11.2 -> 重跑 3.13.18
+/zero_warnings_w_error_files_checked: 原始 120 -> 重跑 121

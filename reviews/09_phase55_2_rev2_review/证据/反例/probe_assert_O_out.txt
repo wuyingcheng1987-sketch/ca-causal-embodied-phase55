@@ -1,0 +1,6 @@
+--- python3（默认）
+assert 是否生效（__debug__）: True
+分歧被 assert 拦截： GRAPH_AGENT_FAILCACHE_DIVERGENCE
+--- python3 -O
+assert 是否生效（__debug__）: False
+图与智能体状态已人为分歧，但运行结束未报错；graph_agent_consistency_checks_passed = 1

@@ -1,0 +1,8 @@
+== 新反例 A：修复之后、回滚之前的非事务写入，会被快照回滚静默抹掉
+  回滚前：L3 在图中 = True | a7 绑定 = True | a9 失败缓存 = True
+  回滚 tx 返回 True 后：L3 在图中 = False | a7 绑定 = False | a9 失败缓存 = False （无报错、无审计记录）
+  audit_log 事件： ['MINIMAL_REPAIR', 'ROLLBACK_REPAIR']
+== 新反例 B：重新注册可绕过 REVOKED 终态，且不留审计记录
+  重新注册后 L = VERIFIED | 新增审计记录条数 = 0
+== 新反例 C：三色 DFS 为递归实现，长依赖链会触发 RecursionError
+  1500 条共享同一约束的链式规律：RecursionError（maximum recursion depth exceeded）

@@ -1,0 +1,160 @@
+{
+  "phase55_stage": "55.2_rev3",
+  "legacy_stage_alias": "Phase 53.2 (mapped to 55.2 per Option B)",
+  "baseline_sdk_version": "41.0.0",
+  "v41_122_original_files_byte_identical": true,
+  "overall_stage_55_2_rev3_status": "PASS",
+  "claude_6_findings_closed": {
+    "P0_strict_lifo_rollback": true,
+    "P1_post_eviction_accurate_fail_cache_count": true,
+    "P1_graph_single_source_of_truth_and_runtime_consistency_assert": true,
+    "P1_strict_law_state_transitions_and_nonempty_evidence": true,
+    "P2_3color_dfs_diamond_dag_no_false_cycle": true,
+    "P2_duplicate_law_reregister_index_cleanup": true
+  },
+  "runtime": {
+    "python": "3.11.2",
+    "numpy": "2.1.3"
+  },
+  "elapsed_s": 10.537,
+  "stage_status_matrix": {
+    "Phase_55_1_Code_Baseline_And_Test_Framework": "PASS",
+    "Phase_55_2_CausalDepGraph_Rev3": "PASS",
+    "Phase_55_3_Cross_Scene_Method_Induction": "NOT_IMPLEMENTED",
+    "Phase_55_4_Negative_Transfer_And_Counterexample_Repair": "NOT_IMPLEMENTED",
+    "Phase_55_5_Sparse_Event_Driven_Compute": "NOT_IMPLEMENTED",
+    "Phase_55_6_Rigid_Body_Physics_Feedback_Loop": "NOT_IMPLEMENTED",
+    "Phase_55_7_CA_FruitFly_Qwen_Connection_Experiments": "NOT_IMPLEMENTED",
+    "Phase_55_8_Full_1000Round_P99_Safety_And_Regression": "NOT_IMPLEMENTED"
+  },
+  "test_suites": [
+    {
+      "module": "test_phase53_2_depgraph_unit",
+      "tests_run": 10,
+      "failures": 0,
+      "errors": 0,
+      "passed": true,
+      "elapsed_s": 1.786
+    },
+    {
+      "module": "test_phase53_2_depgraph_integration",
+      "tests_run": 3,
+      "failures": 0,
+      "errors": 0,
+      "passed": true,
+      "elapsed_s": 0.254
+    },
+    {
+      "module": "test_phase53_1_baseline_unit",
+      "tests_run": 4,
+      "failures": 0,
+      "errors": 0,
+      "passed": true,
+      "elapsed_s": 3.272
+    },
+    {
+      "module": "test_phase53_1_integration",
+      "tests_run": 3,
+      "failures": 0,
+      "errors": 0,
+      "passed": true,
+      "elapsed_s": 0.732
+    },
+    {
+      "module": "test_dkb_sdk_v41",
+      "tests_run": 6,
+      "failures": 0,
+      "errors": 0,
+      "passed": true,
+      "elapsed_s": 1.051
+    },
+    {
+      "module": "test_dkb_sdk_v40",
+      "tests_run": 5,
+      "failures": 0,
+      "errors": 0,
+      "passed": true,
+      "elapsed_s": 1.212
+    }
+  ],
+  "total_tests_run": 31,
+  "head_to_head_200_groups_8obj_3x_shifts": {
+    "A_no_laws": {
+      "solved": 200,
+      "groups": 200,
+      "total_interactions": 17263,
+      "actual_shifts": 597,
+      "repairs_triggered": 0,
+      "graph_agent_consistency_checks_passed": 0,
+      "unaffected_bindings_preserved_after_eviction": 0,
+      "unaffected_fail_cache_preserved_after_eviction": 0,
+      "repair_cpu_ms_total": 0.0,
+      "wall_ms": 139.58
+    },
+    "C_v41_global_fail_cache_wipe": {
+      "solved": 200,
+      "groups": 200,
+      "total_interactions": 9268,
+      "actual_shifts": 546,
+      "repairs_triggered": 392,
+      "graph_agent_consistency_checks_passed": 0,
+      "unaffected_bindings_preserved_after_eviction": 0,
+      "unaffected_fail_cache_preserved_after_eviction": 0,
+      "repair_cpu_ms_total": 0.0,
+      "wall_ms": 626.84
+    },
+    "C_v55_depgraph_minimal_repair": {
+      "solved": 200,
+      "groups": 200,
+      "total_interactions": 9268,
+      "actual_shifts": 546,
+      "repairs_triggered": 392,
+      "graph_agent_consistency_checks_passed": 392,
+      "unaffected_bindings_preserved_after_eviction": 4529,
+      "unaffected_fail_cache_preserved_after_eviction": 2746,
+      "repair_cpu_ms_total": 10.57,
+      "wall_ms": 617.2
+    },
+    "C_global_reset": {
+      "solved": 200,
+      "groups": 200,
+      "total_interactions": 11911,
+      "actual_shifts": 579,
+      "repairs_triggered": 0,
+      "graph_agent_consistency_checks_passed": 0,
+      "unaffected_bindings_preserved_after_eviction": 0,
+      "unaffected_fail_cache_preserved_after_eviction": 0,
+      "repair_cpu_ms_total": 0.0,
+      "wall_ms": 785.6
+    },
+    "_trace_comparison_note": {
+      "v55_vs_v41_identical_action_traces": 200,
+      "total_groups": 200,
+      "honest_disclosure": "On anonymous 2-action swaps, graph-driven eviction (evicting unbound potential swap partners) is behaviorally identical to v41 on 200/200 groups; DepGraph's added value here is single-source-of-truth state tracking, verified consistency, and strict LIFO rollback."
+    }
+  },
+  "depgraph_200law_scaling": {
+    "n_laws": 200,
+    "cluster0_direct_laws": 10,
+    "cluster0_unaffected_laws": 190,
+    "repair_200laws_ms": 0.1978,
+    "rollback_200laws_ms": 0.0729
+  },
+  "failure_cases": [
+    {
+      "case_id": "FC1_GLOBAL_SHARED_CONSTRAINT_LEGITIMATE_WIDE_INVALIDATION",
+      "description": "If all laws genuinely share a single verified global constraint, ENV_CONSTRAINT_CHANGE legitimately invalidates all dependent laws.",
+      "status": "EXPECTED_STRUCTURAL_BOUNDARY"
+    },
+    {
+      "case_id": "FC2_ANONYMOUS_SWAP_BEHAVIORAL_EQUIVALENCE_WITH_V41",
+      "description": "On anonymous 2-action swaps, DepGraph minimal repair produces identical action traces to v41 (200/200); interaction divergence vs v41 will be demonstrated on heterogeneous constraint-drift scenes in Phase 55.3.",
+      "status": "HONEST_EMPIRICAL_BOUNDARY"
+    },
+    {
+      "case_id": "FC3_PHYSICS_FEEDBACK_RECORD_UNAUTHENTICATED_CONTRACT",
+      "description": "PhysicsFeedbackRecord currently validates string enum only and lacks cryptographic source authentication (scheduled for Phase 55.6).",
+      "status": "OPEN_FOR_PHASE_55_6"
+    }
+  ]
+}

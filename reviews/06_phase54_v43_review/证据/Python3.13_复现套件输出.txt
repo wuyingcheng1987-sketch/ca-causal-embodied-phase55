@@ -1,0 +1,13 @@
+=== Phase 54 (dkb_sdk v43.0.0) Same-Bundle Reproducibility Suite (同包复现套件) ===
+[Compile -W error] 121 python files verified with ZERO warnings
+[Exp 1] Math Gateway: unified_revocation=True random100_err=0
+[Exp 2] 4obj=1533->1084 8obj=4344->2550 16obj=6816->3402 br=758->659
+[Exp 3:200x3_dyn] A=17263 C_local=9268 C_global=11911
+[Exp 4] 1000_8obj net=31023 sw_ratio=4.29x | 3000_reg net=253 be=1440
+[Exp 5:Safety_CA] commits=205 missions=16 violations=0
+[Exp 6:Counterfactual_RT_v43] cold_start=150.5428ms warmup=4.0728ms steady_n=100 p50=3.5434ms p99=5.914ms distinct=23 cf_ctrl=True cf_interv=True
+ALL PHASE 54 REPRODUCIBILITY CHECKS PASSED in 14.733s! Wrote ca_2d_phase54_summary.json
+
+real	0m14.926s
+user	0m15.755s
+sys	0m0.132s

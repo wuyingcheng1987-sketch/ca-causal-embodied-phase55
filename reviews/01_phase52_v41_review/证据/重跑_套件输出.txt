@@ -1,0 +1,15 @@
+=== Phase 52 (dkb_sdk v41.0.0) Independent Verification Suite ===
+[Exp 1] Math Gateway v41: unified_revocation=True random100_err=0
+[Exp 2:4_objects] A=1533 C=1084 saved=449 (29.29%) preds=387/387
+[Exp 2:8_objects] A=4344 C=2550 saved=1794 (41.3%) preds=1040/1040
+[Exp 2:16_objects] A=6816 C=3402 saved=3414 (50.09%) preds=1834/1834
+[Exp 2:binary_rel] A=758 C=659 net_saved=87 cond_save_load=[1, 1] uncond=1
+[Exp 3:200x3_dyn:A_no_laws] solved=200/200 int=17263 shifts=597 loc_rep=0
+[Exp 3:200x3_dyn:C_native_local_repair] solved=200/200 int=9268 shifts=546 loc_rep=392
+[Exp 3:200x3_dyn:C_native_global_reset] solved=200/200 int=11911 shifts=579 loc_rep=0
+[Exp 4:1000_8obj] A=74495 (565.23ms) C=43442 (2428.74ms) net_saved=31023 sw_ratio=4.3x
+[Exp 4:3000_reg] A=28039 D=27518 net=253 be=1440
+[Exp 5:Security_P0s] sec15=True sec16=True
+[Exp 6:Safety_CA_v41] commits=205 missions=16 multi_ex_exact1=True
+[Exp 7:Semantic_Phys_RT_v41] rounds=30/30 commits=372 e2e_p99_ms=153.4773
+ALL PHASE 52 VERIFICATIONS PASSED in 14.715s! Wrote ca_2d_phase52_summary.json

@@ -1,0 +1,17 @@
+# 原始 gate 报告与重跑（Python 3.13）的逐字段差异
+/depgraph_200law_scaling/repair_200laws_ms: 原始 0.1978 -> 重跑 0.1777
+/depgraph_200law_scaling/rollback_200laws_ms: 原始 0.0729 -> 重跑 0.0649
+/elapsed_s: 原始 10.537 -> 重跑 11.218
+/head_to_head_200_groups_8obj_3x_shifts/A_no_laws/wall_ms: 原始 139.58 -> 重跑 147.11
+/head_to_head_200_groups_8obj_3x_shifts/C_global_reset/wall_ms: 原始 785.6 -> 重跑 689.9
+/head_to_head_200_groups_8obj_3x_shifts/C_v41_global_fail_cache_wipe/wall_ms: 原始 626.84 -> 重跑 626.33
+/head_to_head_200_groups_8obj_3x_shifts/C_v55_depgraph_minimal_repair/repair_cpu_ms_total: 原始 10.57 -> 重跑 10.623
+/head_to_head_200_groups_8obj_3x_shifts/C_v55_depgraph_minimal_repair/wall_ms: 原始 617.2 -> 重跑 544.56
+/runtime/numpy: 原始 2.1.3 -> 重跑 2.5.3
+/runtime/python: 原始 3.11.2 -> 重跑 3.13.18
+/test_suites[0]/elapsed_s: 原始 1.786 -> 重跑 2.042
+/test_suites[1]/elapsed_s: 原始 0.254 -> 重跑 0.287
+/test_suites[2]/elapsed_s: 原始 3.272 -> 重跑 3.888
+/test_suites[3]/elapsed_s: 原始 0.732 -> 重跑 0.687
+/test_suites[4]/elapsed_s: 原始 1.051 -> 重跑 0.939
+/test_suites[5]/elapsed_s: 原始 1.212 -> 重跑 1.306

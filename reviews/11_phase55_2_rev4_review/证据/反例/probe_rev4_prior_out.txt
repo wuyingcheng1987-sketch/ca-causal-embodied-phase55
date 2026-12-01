@@ -1,0 +1,5 @@
+反例 E：回滚被拒绝；L = REVOKED version 3 | 审计： ROLLBACK_REJECTED_CONFLICT
+反例 F：回滚被拒绝；M = NEEDS_REVALIDATION version 3
+反例 A：L1 = VERIFIED | L3/a7/a9 保留 = True True True
+反例 3：非 LIFO 仍被拒绝
+反例 C：1500 条链正常返回，cycle_detected = False

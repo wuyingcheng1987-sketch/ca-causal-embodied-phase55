@@ -1,0 +1,17 @@
+=== Phase 53 (dkb_sdk v42.0.0) Same-Bundle Reproducibility Suite (同包复现套件) ===
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/b16d7a29-8f5d-5a8d-841e-d73f4da6f4d2/scratchpad/run53/ca_2d_phase53_repro_suite.py", line 296, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/claude-0/-home-user/b16d7a29-8f5d-5a8d-841e-d73f4da6f4d2/scratchpad/run53/ca_2d_phase53_repro_suite.py", line 223, in main
+    assert sw_chk.returncode == 0, f"SyntaxWarning: {sw_chk.stderr}"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SyntaxWarning:   File "/tmp/claude-0/-home-user/b16d7a29-8f5d-5a8d-841e-d73f4da6f4d2/scratchpad/run53/dkb_sdk/relational_law_and_memory_v18.py", line 15
+    group-testing binary splits ($O(k \log n)$ probes instead of $2^{16}$), explicitly stating
+                                      ^^
+SyntaxError: invalid escape sequence '\l'
+
+
+real	0m0.462s
+user	0m0.748s
+sys	0m0.028s

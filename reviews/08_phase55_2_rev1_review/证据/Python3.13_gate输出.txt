@@ -1,0 +1,40 @@
+/tmp/claude-0/-home-user/b16d7a29-8f5d-5a8d-841e-d73f4da6f4d2/scratchpad/run552/dkb_sdk/relational_causal_v33.py:20: SyntaxWarning: invalid escape sequence '\P'
+  - `plan_multistep_v33()` generates 2–4 step symbolic plans over aligned $(\Phi, \Psi)$ laws,
+=== Phase 53.2 Gate Runner (CausalDepGraph) ===
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.246s
+
+OK
+....
+----------------------------------------------------------------------
+Ran 4 tests in 3.828s
+
+OK
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.734s
+
+OK
+......
+----------------------------------------------------------------------
+Ran 6 tests in 1.138s
+
+OK
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 1.225s
+
+OK
+[200x3 Head-to-Head] A=17263 | v41_local=9268 | v53_depgraph=9268 (saved vs v41: 0, fail_cache_preserved=3437) | global_reset=11911
+[200-Law DepGraph] direct=10 unaffected=190 repair_ms=4.9743 rollback_ms=9.0601
+PHASE 53.2 GATE PASSED in 9.867s! total_tests=26
+
+real	0m10.479s
+user	0m11.033s
+sys	0m0.881s

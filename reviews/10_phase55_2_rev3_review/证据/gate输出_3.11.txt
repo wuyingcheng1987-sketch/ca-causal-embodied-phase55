@@ -1,0 +1,7 @@
+== Python 3.11
+3.11.18 numpy 2.4.6
+py_compile -W error (新增/修改文件): OK
+OK
+[200x3 Head-to-Head] A=17263 | v41=9268 | v55_depgraph=9268 (post_evict_fail_preserved=2746, consistency_ok=392/392, identical_traces=200/200) | global_reset=11911
+PHASE 55.2 REV 3 GATE PASSED in 12.568s! total_tests=31
+Python 3.11 确定性 head-to-head（含轨迹对比）与原始报告一致: True

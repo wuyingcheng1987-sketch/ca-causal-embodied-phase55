@@ -1,0 +1,144 @@
+{
+  "phase53_stage": "53.2",
+  "baseline_sdk_version": "41.0.0",
+  "v41_122_original_files_byte_identical": true,
+  "overall_stage_53_2_status": "PASS",
+  "runtime": {
+    "python": "3.13.18",
+    "numpy": "2.5.3"
+  },
+  "elapsed_s": 9.867,
+  "stage_status_matrix": {
+    "Phase_53_1_Code_Baseline_And_Test_Framework": "PASS",
+    "Phase_53_2_CausalDepGraph": "PASS",
+    "Phase_53_3_Cross_Scene_Method_Induction": "NOT_IMPLEMENTED",
+    "Phase_53_4_Negative_Transfer_And_Counterexample_Repair": "NOT_IMPLEMENTED",
+    "Phase_53_5_Sparse_Event_Driven_Compute": "NOT_IMPLEMENTED",
+    "Phase_53_6_Rigid_Body_Physics_Feedback_Loop": "NOT_IMPLEMENTED",
+    "Phase_53_7_CA_FruitFly_Qwen_Connection_Experiments": "NOT_IMPLEMENTED",
+    "Phase_53_8_Full_1000Round_P99_Safety_And_Regression": "NOT_IMPLEMENTED"
+  },
+  "test_suites": [
+    {
+      "module": "test_phase53_2_depgraph_unit",
+      "tests_run": 5,
+      "failures": 0,
+      "errors": 0,
+      "passed": true,
+      "elapsed_s": 0.002
+    },
+    {
+      "module": "test_phase53_2_depgraph_integration",
+      "tests_run": 3,
+      "failures": 0,
+      "errors": 0,
+      "passed": true,
+      "elapsed_s": 0.248
+    },
+    {
+      "module": "test_phase53_1_baseline_unit",
+      "tests_run": 4,
+      "failures": 0,
+      "errors": 0,
+      "passed": true,
+      "elapsed_s": 3.833
+    },
+    {
+      "module": "test_phase53_1_integration",
+      "tests_run": 3,
+      "failures": 0,
+      "errors": 0,
+      "passed": true,
+      "elapsed_s": 0.736
+    },
+    {
+      "module": "test_dkb_sdk_v41",
+      "tests_run": 6,
+      "failures": 0,
+      "errors": 0,
+      "passed": true,
+      "elapsed_s": 1.14
+    },
+    {
+      "module": "test_dkb_sdk_v40",
+      "tests_run": 5,
+      "failures": 0,
+      "errors": 0,
+      "passed": true,
+      "elapsed_s": 1.227
+    }
+  ],
+  "total_tests_run": 26,
+  "head_to_head_200_groups_8obj_3x_shifts": {
+    "A_no_laws": {
+      "solved": 200,
+      "groups": 200,
+      "total_interactions": 17263,
+      "actual_shifts": 597,
+      "repairs_triggered": 0,
+      "unaffected_bindings_preserved_total": 0,
+      "unaffected_fail_cache_preserved_total": 0,
+      "repair_cpu_ms_total": 0.0,
+      "wall_ms": 152.96
+    },
+    "C_v41_global_fail_cache_wipe": {
+      "solved": 200,
+      "groups": 200,
+      "total_interactions": 9268,
+      "actual_shifts": 546,
+      "repairs_triggered": 392,
+      "unaffected_bindings_preserved_total": 0,
+      "unaffected_fail_cache_preserved_total": 0,
+      "repair_cpu_ms_total": 0.0,
+      "wall_ms": 690.34
+    },
+    "C_v53_depgraph_minimal_repair": {
+      "solved": 200,
+      "groups": 200,
+      "total_interactions": 9268,
+      "actual_shifts": 546,
+      "repairs_triggered": 392,
+      "unaffected_bindings_preserved_total": 4529,
+      "unaffected_fail_cache_preserved_total": 3437,
+      "repair_cpu_ms_total": 74.784,
+      "wall_ms": 702.26
+    },
+    "C_global_reset": {
+      "solved": 200,
+      "groups": 200,
+      "total_interactions": 11911,
+      "actual_shifts": 579,
+      "repairs_triggered": 0,
+      "unaffected_bindings_preserved_total": 0,
+      "unaffected_fail_cache_preserved_total": 0,
+      "repair_cpu_ms_total": 0.0,
+      "wall_ms": 825.99
+    }
+  },
+  "v53_vs_v41_interaction_delta": 0,
+  "v53_vs_global_reset_interaction_delta": 2643,
+  "depgraph_200law_scaling": {
+    "n_laws": 200,
+    "cluster0_direct_laws": 10,
+    "cluster0_unaffected_laws": 190,
+    "repair_200laws_ms": 4.9743,
+    "rollback_200laws_ms": 9.0601
+  },
+  "failure_cases": [
+    {
+      "case_id": "FC1_GLOBAL_SHARED_CONSTRAINT_LEGITIMATE_WIDE_INVALIDATION",
+      "description": "If all laws genuinely share a single verified global constraint (e.g. gravity/power), ENV_CONSTRAINT_CHANGE legitimately invalidates all dependent laws; local repair cannot save globally coupled laws.",
+      "status": "EXPECTED_STRUCTURAL_BOUNDARY"
+    },
+    {
+      "case_id": "FC2_PASSIVE_DETECTION_ON_UNOBSERVED_DRIFT",
+      "description": "DepGraphAwareCausalAgentV53 still detects ACTION_SLOT_SWAP passively when an affected action is executed and mismatches pre_pred; proactive physical drift detection requires Phase 53.6 physics feedback.",
+      "status": "OPEN_FOR_PHASE_53_6"
+    },
+    {
+      "case_id": "FC3_PHYSICS_FEEDBACK_RECORD_UNAUTHENTICATED_CONTRACT",
+      "description": "Per ChatGPT Phase 53.1 review: PhysicsFeedbackRecord currently validates string enum only and lacks cryptographic/capability source authentication (scheduled for Phase 53.6).",
+      "status": "OPEN_FOR_PHASE_53_6"
+    }
+  ]
+}

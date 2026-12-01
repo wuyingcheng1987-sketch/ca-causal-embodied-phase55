@@ -1,0 +1,20 @@
+# 仅以下字段不同（均为计时/内存类，随机器变化）
+/elapsed_s: 原始 17.303 -> 重跑 14.715
+/exp1_math_gateway_v41/section20_pre_revoke_verification_wall_ms: 原始 0.0633 -> 重跑 0.0957
+/exp1_math_gateway_v41/true_flip_30step_3way_breakdown_512x512/full_numpy_median_ms: 原始 14.6153 -> 重跑 13.2665
+/exp1_math_gateway_v41/true_flip_30step_3way_breakdown_512x512/inplace_direct_taps_median_ms: 原始 0.2868 -> 重跑 0.2755
+/exp1_math_gateway_v41/true_flip_30step_3way_breakdown_512x512/trusted_input_validation_median_ms: 原始 0.0213 -> 重跑 0.0217
+/exp1_math_gateway_v41/true_flip_30step_3way_breakdown_512x512/trusted_math_eval_median_ms: 原始 1.4818 -> 重跑 1.3034
+/exp1_math_gateway_v41/true_flip_30step_3way_breakdown_512x512/trusted_state_update_median_ms: 原始 1.3705 -> 重跑 1.2144
+/exp1_math_gateway_v41/true_flip_30step_3way_breakdown_512x512/trusted_total_median_ms: 原始 2.8565 -> 重跑 2.5583
+/exp1_math_gateway_v41/true_flip_30step_3way_breakdown_512x512/trusted_vs_numpy_speedup: 原始 5.12 -> 重跑 5.19
+/exp4_long_horizon_and_regression_v41/param_1000_8obj/A_software_ms: 原始 628.2 -> 重跑 565.23
+/exp4_long_horizon_and_regression_v41/param_1000_8obj/C_software_ms: 原始 2891.37 -> 重跑 2428.74
+/exp4_long_horizon_and_regression_v41/param_1000_8obj/software_time_ratio_c_over_a: 原始 4.6 -> 重跑 4.3
+/exp7_semantic_physical_soft_rt_v41/cold_start_ms: 原始 15.5344 -> 重跑 9.66
+/exp7_semantic_physical_soft_rt_v41/ipc_ms/p50: 原始 0.1597 -> 重跑 0.129
+/exp7_semantic_physical_soft_rt_v41/ipc_ms/p95: 原始 0.825 -> 重跑 0.6044
+/exp7_semantic_physical_soft_rt_v41/peak_memory_kb: 原始 551.71 -> 重跑 595.33
+/exp7_semantic_physical_soft_rt_v41/steady_state_e2e_ms/p50: 原始 4.2566 -> 重跑 3.5043
+/exp7_semantic_physical_soft_rt_v41/steady_state_e2e_ms/p95: 原始 5.0012 -> 重跑 4.4082
+/exp7_semantic_physical_soft_rt_v41/steady_state_e2e_ms/p99: 原始 172.999 -> 重跑 153.4773

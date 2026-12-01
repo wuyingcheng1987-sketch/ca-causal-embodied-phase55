@@ -1,0 +1,7 @@
+反例 A：回滚后 L1 = VERIFIED | L3/a7/a9 保留 = True True True
+反例 B：无证据重新注册被拒绝： REVOKED_REREGISTER_REQUIRES_EVIDENCE:L
+        带证据重新注册后 L = NEEDS_REVALIDATION | 审计： RE_REGISTER_REVOKED_LAW
+反例 C：1500 条链式规律正常返回，direct = 1500，cycle_detected = False
+反例 3：非 LIFO 回滚仍被拒绝
+反例 4：菱形 cycle_detected = False
+反例 6：old_pred 漂移 direct_laws = ()

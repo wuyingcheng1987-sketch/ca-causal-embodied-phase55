@@ -1,0 +1,10 @@
+== 反例 3（非 LIFO 回滚）
+  非栈顶回滚被拒绝： NON_LIFO_ROLLBACK_REJECTED:requested=TX53_0001,latest_active=TX53_0002
+  依次 LIFO 回滚 tx2、tx1： True True | L1 = VERIFIED L2 = VERIFIED
+== 反例 4（菱形无环图）
+  cycle_detected = False
+== 反例 5（REVOKED 复活 / 空证据）
+  空证据被拒绝： EMPTY_REVALIDATION_EVIDENCE
+  REVOKED 复活被拒绝： REVOKED_LAW_CANNOT_BE_REVALIDATED:L
+== 反例 6（重复注册残留索引）
+  old_pred 漂移 direct_laws = ()
