@@ -1,0 +1,4 @@
+故障时环境返回： {'failure_category': 'ENV_CHANNEL_FAULT', 'violated_env_channel': 'env_surface_friction', 'exercised_env_channel': 'env_surface_friction'}
+  flat_push: exercised_env_channel = 'env_surface_friction', failure_category = PHYSICAL_ATTR_MISMATCH
+  grip_lift_place: exercised_env_channel = 'env_gripper_clamp', failure_category = NONE
+  lever_slide: exercised_env_channel = 'env_lever_clearance', failure_category = NONE

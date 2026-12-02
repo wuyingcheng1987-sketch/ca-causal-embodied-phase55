@@ -1,0 +1,4 @@
+局部扰动： {'depgraph_minimal_repair': 4, 'dict_direct_only_control': 5, 'global_invalidate_lazy_baseline': 7, 'v41_style_global_reset': 16}
+全局扰动： {'depgraph_minimal_repair': 12, 'global_invalidate_lazy_baseline': 10, 'v41_style_global_reset': 22}
+saved_vs_lazy 局部/全局： 3 -2 | saved_vs_upfront 局部/全局： 12 10
+trajectories_differ: True

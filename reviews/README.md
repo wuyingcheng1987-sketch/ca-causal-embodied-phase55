@@ -4,6 +4,8 @@
 
 **本目录只包含建议与证据，不包含、也不修改任何项目代码。** 所有裁决与分级（PASS / CONDITIONAL PASS / FAIL，P0 / P1 / P2）都是对当时交付物现状的判断；各条建议是否采纳、何时处理，由项目负责人与实现方决定。
 
+自 15 号起，报告按 `AI_COLLABORATION_PROTOCOL.md` 第 6 节拆为 `CLAUDE_FINDINGS.md`、`TEST_RESULTS.md`、`ARCHITECTURE_IMPACT.md`，结论用 PASS / PASS WITH FINDINGS / FAIL / BLOCKED，分级用 Critical / High / Medium / Low，时间按 `PROJECT_TIME_STANDARD.md` 记录。
+
 每个子目录都附有 `SHA256SUMS.txt`，可以在该子目录内运行 `sha256sum -c SHA256SUMS.txt` 进行校验。`证据/反例/` 下的脚本只用于在审查方的临时副本中复现问题，不属于项目代码。
 
 ## 目录
@@ -24,6 +26,7 @@
 | 12 | `12_phase55_3_readiness_reply/` | 55.2 结项与 55.3 开工简报 | 事实核对一致；列出方案 A / B 的权衡和 55.3 基准设计参考，由负责人决定 |
 | 13 | `13_phase55_3_rev2_review/` | Phase 55.3 Rev 2（PR #1，`dev/phase55-3`） | CONDITIONAL PASS：基准节省主要来自基线的重新探索，负向对照基线不一致（P1）；CI 未安装 numpy，全部失败（P1）；不适用条件归纳误拒合法场景（P1）；Rev 4 遗留项已关闭 |
 | 14 | `14_phase55_3_rev2_ci_addendum/` | 55.3 Rev 2 补充（提交 `c7c8781`） | CI 安装依赖后三个版本全绿，CI 问题（P1）关闭；其余 P1 / P2 仍未关闭，裁决仍为 CONDITIONAL PASS |
+| 15 | `15_phase55_3_rev3_review/` | 55.3 Rev 3（ZIP，SHA-256 `93e91ccf…`，未入库） | 按协作协议格式：PASS WITH FINDINGS。J / M / N / CI 已关闭；K 未关闭（字典对照多出的 1 步是脚本计分，High）；L 依赖人为加入的对比场景（Medium）；故障通道由环境直接给出（Medium） |
 
 ## 说明
 

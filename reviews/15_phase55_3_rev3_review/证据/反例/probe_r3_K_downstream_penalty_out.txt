@@ -1,0 +1,4 @@
+depgraph_minimal_auto: 报告交互 = 4，其中环境真实 step = 4，脚本追加的“下游校准”= 0，轨迹中的合成条目 = 0
+dict_direct_only_auto: 报告交互 = 5，其中环境真实 step = 4，脚本追加的“下游校准”= 1，轨迹中的合成条目 = 1
+环境可执行动作： ('flat_push', 'grip_lift_place', 'lever_slide') （不存在校准动作，law::calibrate_slide_track 无对应 step）
+归纳出的方法： ['method::flat_push', 'method::grip_lift_place', 'method::lever_slide'] | 依赖图中的规律： ['law::calibrate_slide_track', 'method::flat_push', 'method::grip_lift_place', 'method::lever_slide'] -> law::calibrate_slide_track 不是归纳得到的，而是在 _sync_dep_graph 中写死注册

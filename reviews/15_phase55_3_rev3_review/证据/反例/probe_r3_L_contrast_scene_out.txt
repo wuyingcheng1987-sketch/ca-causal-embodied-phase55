@@ -1,0 +1,12 @@
+slide_tray_scene 属性： ['contact_medium', 'contact_small', 'low_friction', 'rigid_heavy', 'shape_stable', 'tilt_safe', 'upright_required']
+== 含 slide_tray_scene（交付版本）
+   flat_push 触发属性： ['high_friction', 'tilt_sensitive']
+   lever_slide 触发属性： ['tilt_sensitive']
+   L-1 medium_box/flat_push： (True, 'APPLICABLE') | L-2 light_block/lever_slide： (True, 'APPLICABLE')
+== 去掉 slide_tray_scene
+   flat_push 触发属性： ['contact_medium', 'contact_small', 'high_friction', 'rigid_heavy', 'tilt_sensitive', 'upright_required']
+   lever_slide 触发属性： ['contact_small', 'low_friction', 'tilt_sensitive', 'upright_required']
+   L-1 medium_box/flat_push： (False, 'INAPPLICABLE_ATTRS:contact_medium') | L-2 light_block/lever_slide： (False, 'INAPPLICABLE_ATTRS:low_friction')
+== 新旁观属性：训练负例中出现、正例中从未出现的无关属性仍会成为触发属性
+   flat_push 触发属性： ['glossy_finish', 'high_friction', 'tilt_sensitive']
+   glossy_box_scene：环境实际 flat_push 成功 = True | 方法判定： (False, 'INAPPLICABLE_ATTRS:glossy_finish')

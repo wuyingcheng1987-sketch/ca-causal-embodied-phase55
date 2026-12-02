@@ -1,0 +1,21 @@
+== 反例 G（绑定指向已撤销规律）
+  回滚: ValueError: ROLLBACK_CONFLICT_REVOKED_OR_MISSING_LAW_BINDING:tx_id=TX53_0001,conflicts=[{'kind': 'BIND
+   a1 绑定 = False
+== 观察 H（冲突后用 finalize_tx 解除阻塞）
+  回滚 t2: ValueError: ROLLBACK_CONFLICT_LAW_MODIFIED:tx_id=TX53_0002,conflicts=[{'kind': 'LAW_MODIFIED', 'law_id
+  finalize t1（非栈顶）: ValueError: NON_LIFO_FINALIZE_REJECTED:requested=TX53_0001,latest_active=TX53_0002
+  finalize t2 空原因: ValueError: EMPTY_FINALIZE_REASON
+  finalize t2: 返回 True
+  回滚已收尾的 t2: ValueError: CANNOT_ROLLBACK_FINALIZED_TX:TX53_0002
+  回滚 t1: 返回 True
+   L1 = VERIFIED 栈 = []
+== 观察 N：对已收尾或已回滚事务再次 finalize，静默返回 False
+  再次 finalize t2: ValueError: TX_ALREADY_FINALIZED:TX53_0002
+  finalize 已回滚的 t1: ValueError: TX_ALREADY_ROLLED_BACK:TX53_0001
+== 反例 E / F / 3 / A
+  E 回滚: ValueError: ROLLBACK_CONFLICT_LAW_MODIFIED:tx_id=TX53_0001,conflicts=[{'kind': 'LAW_MODIFIED', 'law_id
+   L = REVOKED
+  F 回滚: ValueError: ROLLBACK_CONFLICT_LAW_MODIFIED:tx_id=TX53_0001,conflicts=[{'kind': 'LAW_MODIFIED', 'law_id
+  3 非 LIFO: ValueError: NON_LIFO_ROLLBACK_REJECTED:requested=TX53_0001,latest_active=TX53_0002
+  A 回滚: 返回 True
+   L3/a7/a9 保留 = True True True

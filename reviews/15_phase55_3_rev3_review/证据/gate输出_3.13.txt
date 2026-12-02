@@ -1,0 +1,7 @@
+== 3.13 (python3)  started 2026-12-02T07:19:22Z
+3.13.18 numpy 2.5.3
+py_compile -W error (新增/修改文件): OK
+SHA256SUMS: OK
+rc=0
+[Cross-Scene Benchmark] depgraph_auto=4 | dict_direct_auto=5 | lazy_global_auto=7 | upfront_reexplore=16 | saved_vs_lazy=3 | saved_vs_dict=1 | novel_unseen=4/4
+PHASE 55.3 REV 3 GATE PASSED in 12.084s! total_tests=43
